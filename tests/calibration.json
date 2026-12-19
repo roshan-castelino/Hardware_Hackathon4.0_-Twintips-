@@ -1,0 +1,21 @@
+{
+ "saved": "2026-12-19T11:21:28",
+ "settings": {
+  "dir_table": 1.0,
+  "dir_swing": 1.0,
+  "dir_probe1": -1.0,
+  "dir_probe2": 1.0,
+  "steps_per_rev": 4075.77,
+  "table_home_deg": 0.0,
+  "swing_home_deg": -25.0,
+  "home_r1_mm": 68.1,
+  "home_r2_mm": 59.7,
+  "lift_touch_mm": 1.5,
+  "lift_press_mm": 1.0,
+  "lift_clear_mm": 10.0,
+  "servo_us_at_0": 664.0,
+  "servo_us_per_deg": 31.416,
+  "board_dx_mm": 2.75,
+  "board_dy_mm": -2.0
+ }
+}

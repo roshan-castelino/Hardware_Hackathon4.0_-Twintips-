@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# firmware build output (prebuilt motor-test UF2s in tests/uf2/ are kept)
+build/
+
+# KiCad local history, lock files, per-user settings, caches
+.history/
+*.lck
+*.kicad_prl
+fp-info-cache
+*-backups/
+
+# simulator output
+firmware/sim/out/
+
+# Onshape API keys and build state
+*key*.txt
+hardware/cad/state.json
+hardware/cad/dry.json
+
+# Office lock files, OS clutter
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini

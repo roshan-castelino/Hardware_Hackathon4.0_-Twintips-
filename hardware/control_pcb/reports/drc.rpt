@@ -1,0 +1,282 @@
+** Drc report for ps10_control.kicad_pcb **
+** Created on 2026-12-17T10:01:13 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 86 DRC violations **
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(141.8800 mm, 119.2000 mm): PCB text 'USB END' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(141.8800 mm, 120.8500 mm): PCB text 'THIS WAY' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(133.6200 mm, 84.7500 mm): PCB text 'SCL' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(133.6200 mm, 87.2900 mm): PCB text 'SDA' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(133.6200 mm, 89.8300 mm): PCB text 'A3' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(133.6200 mm, 92.3700 mm): PCB text 'A2' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(133.6200 mm, 94.9100 mm): PCB text 'A1' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(133.6200 mm, 97.4500 mm): PCB text 'A0' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(133.6200 mm, 99.9900 mm): PCB text 'D25' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(133.6200 mm, 102.5300 mm): PCB text 'D24' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(133.6200 mm, 105.0700 mm): PCB text 'D23' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(133.6200 mm, 107.6100 mm): PCB text 'USB' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(133.6200 mm, 110.1500 mm): PCB text 'EN' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(133.6200 mm, 112.6900 mm): PCB text 'BAT' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(171.6800 mm, 70.7500 mm): PCB text 'SIG orange' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(171.6800 mm, 73.2900 mm): PCB text '5V red' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(171.6800 mm, 75.8300 mm): PCB text 'GND brown' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(116.2800 mm, 64.5800 mm): PCB text 'R3 2.2k' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(121.4800 mm, 95.9100 mm): PCB text 'R2 10k' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(122.1300 mm, 111.2600 mm): PCB text 'R1 2.2k' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(125.6200 mm, 118.5500 mm): PCB text 'PROBES' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(130.3800 mm, 79.4000 mm): PCB text 'MOTORS ONLY' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(161.8000 mm, 105.3300 mm): PCB text 'SWING LIMIT' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(161.8700 mm, 114.2500 mm): PCB text 'TABLE LIMIT' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(150.1200 mm, 84.7500 mm): PCB text 'GND' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(150.1200 mm, 87.2900 mm): PCB text 'TX' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(150.1200 mm, 89.8300 mm): PCB text 'RX' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(150.1200 mm, 92.3700 mm): PCB text 'MI' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(150.1200 mm, 94.9100 mm): PCB text 'MO' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(150.1200 mm, 97.4500 mm): PCB text 'SCK' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(150.1200 mm, 99.9900 mm): PCB text 'D5' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(150.1200 mm, 102.5300 mm): PCB text 'D8' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(150.1200 mm, 105.0700 mm): PCB text 'D3' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(150.1200 mm, 107.6100 mm): PCB text 'D2' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(150.1200 mm, 110.1500 mm): PCB text 'D1' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(150.1200 mm, 112.6900 mm): PCB text 'D0' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(150.1200 mm, 115.2300 mm): PCB text 'GND' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(150.1200 mm, 117.7700 mm): PCB text '3V3' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(150.1200 mm, 120.3100 mm): PCB text '3V3' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(150.1200 mm, 122.8500 mm): PCB text 'RST' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(126.9800 mm, 121.2500 mm): PCB text '1' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(126.9800 mm, 123.7900 mm): PCB text '2' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(171.6800 mm, 82.7500 mm): PCB text 'IN1' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(171.6800 mm, 85.2900 mm): PCB text 'IN2' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(171.6800 mm, 87.8300 mm): PCB text 'IN3' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(171.6800 mm, 90.3700 mm): PCB text 'IN4' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(171.6800 mm, 92.9100 mm): PCB text '+5V' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(171.6800 mm, 95.4500 mm): PCB text 'GND' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(171.6800 mm, 102.2500 mm): PCB text 'IN1' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(171.6800 mm, 104.7900 mm): PCB text 'IN2' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(171.6800 mm, 107.3300 mm): PCB text 'IN3' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(171.6800 mm, 109.8700 mm): PCB text 'IN4' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(171.6800 mm, 112.4100 mm): PCB text '+5V' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(171.6800 mm, 114.9500 mm): PCB text 'GND' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(114.3800 mm, 116.5500 mm): PCB text 'P1' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(114.4400 mm, 77.1700 mm): PCB text '5V ON' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(119.3800 mm, 116.5500 mm): PCB text 'P2' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(120.8800 mm, 89.3000 mm): PCB text 'C2 220uF' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(143.3800 mm, 74.9900 mm): PCB text 'D1 SMBJ5.0A' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(156.8800 mm, 76.8900 mm): PCB text 'C1 220uF' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(162.4500 mm, 123.9500 mm): PCB text 'CONTROL REV A' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(109.0800 mm, 82.7500 mm): PCB text 'IN1' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(109.0800 mm, 85.2900 mm): PCB text 'IN2' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(109.0800 mm, 87.8300 mm): PCB text 'IN3' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(109.0800 mm, 90.3700 mm): PCB text 'IN4' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(109.0800 mm, 92.9100 mm): PCB text '+5V' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(109.0800 mm, 95.4500 mm): PCB text 'GND' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(109.0800 mm, 102.2500 mm): PCB text 'IN1' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(109.0800 mm, 104.7900 mm): PCB text 'IN2' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(109.0800 mm, 107.3300 mm): PCB text 'IN3' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(109.0800 mm, 109.8700 mm): PCB text 'IN4' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(109.0800 mm, 112.4100 mm): PCB text '+5V' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(109.0800 mm, 114.9500 mm): PCB text 'GND' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(162.7500 mm, 122.1500 mm): PCB text 'PS10 PCB TESTER' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(169.7400 mm, 67.2400 mm): PCB text 'LIFT SERVO' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(105.0000 mm, 94.5000 mm): PCB text 'PROBE 1 MOTOR' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(105.2500 mm, 114.5000 mm): PCB text 'PROBE 2 MOTOR' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(176.6500 mm, 89.1000 mm): PCB text 'TABLE MOTOR' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(176.7000 mm, 108.6000 mm): PCB text 'SWING MOTOR' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(141.8800 mm, 93.6900 mm): PCB text 'GLYPH' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(141.8800 mm, 95.6000 mm): PCB text '2040' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1620 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(130.3800 mm, 77.4000 mm): PCB text '5V IN' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.2030 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(127.8800 mm, 75.2000 mm): PCB text '-' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.2030 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(132.8800 mm, 75.2000 mm): PCB text '+' on F.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(147.0500 mm, 122.4500 mm): PCB text 'Designed by:
+Roshan Castelino
+Lucky Belel
+Sunit Dighe
+Soham Aney' on B.Silkscreen
+[text_thickness]: Text thickness out of range (board setup constraints silk text thickness min thickness 0.7520 mm; actual 0.1550 mm)
+    Rule: board setup constraints silk text thickness; warning
+    @(140.0900 mm, 117.3600 mm): PCB text 'TEAM: Zenith RTOS' on B.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

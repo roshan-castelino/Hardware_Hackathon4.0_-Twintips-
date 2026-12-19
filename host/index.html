@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwinTips</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./">TwinTips</a>
+  <div class="nav-actions">
+    <div class="seg" role="group" aria-label="Board side">
+      <button data-side="top" aria-pressed="true">Top</button>
+      <button data-side="bottom" aria-pressed="false">Bottom</button>
+    </div>
+    <button class="btn" id="connect" title="Connect to the tester over USB"><span class="dot"></span><span id="conn-label">Connect</span></button>
+    <label class="btn" for="file">Open Gerbers</label>
+  </div>
+</header>
+<input id="file" type="file" multiple hidden accept=".zip,.gbr,.ger,.drl,.xln,.gtl,.gbl,.gts,.gbs,.gto,.gbo,.gm1,.gko,.ipc,.d356">
+<input id="wb-file" type="file" hidden accept=".ipc,.d356,.356,.txt">
+
+<main class="app">
+  <section class="stage" id="stage">
+    <canvas id="view"></canvas>
+    <div class="drop">
+      <div class="drop-box">
+        <p class="drop-title">Drop Gerber files</p>
+        <p class="drop-sub" id="msg">A zip from your PCB tool, or the separate layer and drill files. Add the IPC-D-356 netlist (.ipc) to test the whole board.</p>
+        <label class="btn primary" for="file">Choose files</label>
+      </div>
+    </div>
+    <div class="tip" id="tip" hidden></div>
+    <p class="hint">Scroll to zoom, drag to pan, double-click to fit</p>
+  </section>
+
+  <aside class="side">
+    <dl class="card stats">
+      <div><dt>Board</dt><dd id="s-size">–</dd></div>
+      <div><dt>Test pads</dt><dd id="s-pads">–</dd></div>
+      <div><dt>Farthest pad</dt><dd id="s-far">–</dd></div>
+      <div><dt>On the turntable</dt><dd id="s-fit">–</dd></div>
+    </dl>
+    <section class="card model" aria-label="Model" hidden>
+      <div class="m-head">
+        <div><h2>Model</h2><p id="t-state">Built-in</p></div>
+        <span class="badge" id="t-badge" hidden>Model updated</span>
+      </div>
+      <div class="bar"><i id="t-bar"></i></div>
+      <ol class="steps" id="t-steps">
+        <li data-phase="cad">Board into the CAD</li>
+        <li data-phase="simulate">Simulate touches in MuJoCo</li>
+        <li data-phase="train">Train the MLP</li>
+        <li data-phase="test">Test on unseen touches</li>
+      </ol>
+      <img class="preview" id="t-preview" alt="The simulated tester with this board on the turntable" hidden>
+      <dl class="t-result" id="t-result" hidden>
+        <div><dt>Right</dt><dd id="t-acc"></dd></div>
+        <div><dt>Confident ones</dt><dd id="t-sure"></dd></div>
+        <div><dt>Shorts missed</dt><dd id="t-miss"></dd></div>
+        <div><dt>Time</dt><dd id="t-time"></dd></div>
+      </dl>
+    </section>
+    <section class="card machine" aria-label="Machine">
+      <div class="m-head">
+        <div><h2>Machine</h2><p id="m-state">Connected</p></div>
+        <div><button class="btn small" id="park" title="Table and arm back to 0 deg, motors off. Do this before power-off; next time just Home">Park</button>
+        <button class="btn small" id="home">Home</button></div>
+      </div>
+      <div class="picks">
+        <div class="pick" id="pick-a"><b>A</b><span>Click a pad on the board</span></div>
+        <div class="pick" id="pick-b"><b>B</b><span>then a second pad</span></div>
+      </div>
+      <div class="tune" id="tune" hidden>
+        <div class="tune-row">
+          <div class="seg" id="which" role="group" aria-label="Which tip">
+            <button aria-pressed="true" data-t="0">Tip A</button><button aria-pressed="false" data-t="1">Tip B</button><button aria-pressed="false" data-t="2">Both</button>
+          </div>
+          <div class="seg" id="tstep" role="group" aria-label="Step">
+            <button aria-pressed="false" data-s="0.1">0.1</button><button aria-pressed="true" data-s="0.5">0.5</button><button aria-pressed="false" data-s="2">2 mm</button>
+          </div>
+        </div>
+        <div class="tune-row">
+          <div class="pad-keys">
+            <button class="btn small" data-d="0,1" aria-label="Up">&uarr;</button>
+            <button class="btn small" data-d="-1,0" aria-label="Left">&larr;</button>
+            <button class="btn small" data-d="0,-1" aria-label="Down">&darr;</button>
+            <button class="btn small" data-d="1,0" aria-label="Right">&rarr;</button>
+          </div>
+          <span class="tune-val" id="tune-val"></span>
+        </div>
+        <div class="tune-row">
+          <button class="btn small" id="look" title="Lower the tips to just above the board at the pads, to see where they are">Look</button>
+          <button class="btn small ghost" id="tune-reset">Reset</button>
+          <button class="btn small ghost" id="keep" title="Shift the saved board offset by the average nudge, so every pair uses it">Keep as board offset</button>
+        </div>
+      </div>
+      <div class="m-actions">
+        <button class="btn small" id="goto" disabled>Move probes</button>
+        <button class="btn small primary" id="measure" disabled>Measure</button>
+        <button class="btn small" id="align" disabled title="Pick two pads on the same net (two GND pads), then find the board offset by touching">Auto-align</button>
+        <button class="btn small ghost" id="clear" disabled>Clear</button>
+      </div>
+      <p class="m-result" id="m-result"></p>
+      <form class="cmd" id="cmd-form"><input id="cmd" placeholder="Any command, e.g. STATUS" autocomplete="off" spellcheck="false"><button class="btn small">Send</button></form>
+      <pre class="log" id="log"></pre>
+    </section>
+    <section class="card wb" id="wb" aria-label="Whole-board test" hidden>
+      <div class="m-head">
+        <div><h2>Whole-board test</h2><p id="wb-state">Needs the netlist</p></div>
+        <label class="btn small" for="wb-file" title="KiCad: File > Fabrication Outputs > IPC-D-356 Netlist File">Add netlist</label>
+      </div>
+      <dl class="wb-stats">
+        <div><dt>Nets</dt><dd id="wb-nets">–</dd></div>
+        <div><dt>Tests</dt><dd id="wb-tests">–</dd></div>
+        <div><dt>Time</dt><dd id="wb-time">–</dd></div>
+      </dl>
+      <label class="wb-iso">Check for shorts between nets closer than <input id="wb-iso" type="number" value="3" min="0.5" max="50" step="0.5"> mm</label>
+      <div class="wb-bar"><i id="wb-bar"></i></div>
+      <div class="m-actions">
+        <button class="btn small primary" id="wb-run" disabled>Test whole board</button>
+        <button class="btn small" id="wb-report" disabled>Export report</button>
+      </div>
+      <p class="m-result" id="wb-result"></p>
+      <ol class="wb-fails" id="wb-fails"></ol>
+    </section>
+    <div class="card list">
+      <div class="list-head">
+        <div><h2>Test pads</h2><p id="frame">mm from the board centre</p></div>
+        <button class="btn small" id="csv" disabled>Export CSV</button>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Pad</th><th>X</th><th>Y</th><th>Size</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="empty" id="empty">Open a board to list its pads.</p>
+      </div>
+    </div>
+  </aside>
+</main>
+<script src="gerber.js"></script>
+<script src="machine.js"></script>
+<script src="app.js"></script>
+<script src="align.js"></script>
+<script src="board_test.js"></script>
+<script src="train.js"></script>
+</body>
+</html>

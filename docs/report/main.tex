@@ -1,0 +1,1160 @@
+% =====================================================================================================
+%  Technical documentation report: low-cost turntable flying-probe tester for bare PCBs.
+%  Compile with pdfLaTeX (Overleaf default). Figures are in figures/.
+%
+%  TO FILL IN LATER (search this file for them):
+%    \ProjName   the project name, defined once below. Change it there and it changes everywhere.
+%    \fillin{}   yellow boxes: team contacts, links, quotes and hardware measurements still to come.
+% =====================================================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------- packages
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,top=2.4cm,bottom=2.4cm,left=2.4cm,right=2.4cm,headheight=14pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array,tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage{textcomp}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,fit,backgrounds}
+\usepackage[american]{circuitikz}
+\usepackage{tocloft}
+\usepackage{chngcntr}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------- project name (decide later)
+\newcommand{\ProjName}{TwinTips}
+
+% ---------------------------------------------------------------- colours (matched to the reference report)
+\definecolor{navy}{HTML}{1B4F72}      % section titles, big title
+\definecolor{subblue}{HTML}{2E86C1}   % subsection titles, subtitle
+\definecolor{accent}{HTML}{E67E22}    % orange rules
+\definecolor{thead}{HTML}{2C3E50}     % table header rows
+\definecolor{labelbg}{HTML}{EAF2F8}   % first column of the cover tables
+\definecolor{calloutbg}{HTML}{EBF5FB}
+\definecolor{codebg}{HTML}{F4F6F7}
+\definecolor{rulegray}{HTML}{AAB7B8}
+\definecolor{capgray}{HTML}{7F8C8D}
+\definecolor{bodytext}{HTML}{2C3E50}
+% diagram fills
+\definecolor{dgreen}{HTML}{D5F0E3}\definecolor{dblue}{HTML}{D6EAF8}\definecolor{dred}{HTML}{FADBD8}
+\definecolor{dyellow}{HTML}{FEF9E7}\definecolor{dpurple}{HTML}{EFE6F5}\definecolor{dteal}{HTML}{E8F8F5}
+\definecolor{dorange}{HTML}{FDF0E6}\definecolor{dgray}{HTML}{EAECEE}
+
+% ---------------------------------------------------------------- headings
+\setcounter{secnumdepth}{3}
+\titleformat{\section}{\fontsize{24}{28}\selectfont\bfseries\color{navy}}{\thesection.}{0.35em}{}
+  [\vspace{4pt}{\color{accent}\titlerule[2.2pt]}\vspace{2pt}{\color{navy!60}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{18pt}{12pt}
+\titleformat{\subsection}{\Large\bfseries\color{subblue}}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+\titleformat{\subsubsection}{\large\bfseries\color{black}}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{12pt}{4pt}
+
+% ---------------------------------------------------------------- page header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{capgray}\ProjName{} --- Automated Bare-PCB Electrical Test System}
+\fancyhead[R]{\footnotesize\color{capgray}Technical Documentation Report}
+\fancyfoot[C]{\footnotesize\color{capgray}Page \thepage}
+\renewcommand{\headrule}{{\color{navy}\hrule height 0.8pt}}
+\renewcommand{\footrule}{{\color{rulegray}\hrule height 0.4pt}\vspace{4pt}}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ---------------------------------------------------------------- body text, captions, numbering
+\AtBeginDocument{\color{bodytext}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.12}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\DeclareCaptionFont{capgray}{\color{capgray}}
+\captionsetup{font={small,it,capgray},labelsep=colon,justification=centering,skip=4pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=3pt,topsep=2pt,label=\textbullet}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=3pt,topsep=2pt}
+
+% ---------------------------------------------------------------- table of contents
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\cfttoctitlefont}{\fontsize{24}{28}\selectfont\bfseries\color{navy}}
+\renewcommand{\cftaftertoctitle}{\par\vspace{4pt}{\color{accent}\hrule height 2.2pt}\vspace{2pt}{\color{navy!60}\hrule height 0.5pt}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\setlength{\cftbeforesecskip}{4pt}
+
+% ---------------------------------------------------------------- tables
+\renewcommand{\arraystretch}{1.45}
+\arrayrulecolor{rulegray}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\hd}[1]{\textcolor{white}{\bfseries #1}}
+\newcommand{\hdrow}{\rowcolor{thead}}
+
+% ---------------------------------------------------------------- inline code, callouts, fill-in marks
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fillin}[1]{\colorbox{yellow!45}{\textit{\small #1}}}
+\newtcolorbox{callout}{enhanced,colback=calloutbg,colframe=subblue,boxrule=0.6pt,leftrule=4pt,arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,fontupper=\small\color{bodytext}}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{codebg},frame=single,rulecolor=\color{rulegray},
+  framesep=6pt,xleftmargin=6pt,xrightmargin=6pt,columns=fullflexible,keepspaces=true,showstringspaces=false,
+  breaklines=true,aboveskip=8pt,belowskip=8pt}
+
+% ---------------------------------------------------------------- diagram styles
+\tikzset{
+  layer/.style={draw=#1!70!black,fill=#1,rounded corners=3pt,minimum width=9.2cm,minimum height=0.72cm,
+    font=\footnotesize\bfseries,align=center},
+  blk/.style={draw=navy!60,fill=#1,rounded corners=3pt,minimum height=0.9cm,text width=2.5cm,
+    font=\footnotesize\bfseries,align=center},
+  st/.style={draw=subblue,fill=dblue,rounded corners=3pt,minimum height=0.75cm,text width=5.6cm,
+    font=\footnotesize,align=center},
+  dec/.style={draw=accent,fill=dorange,diamond,aspect=2.6,inner sep=1pt,text width=3.4cm,font=\footnotesize,align=center},
+  arr/.style={-{Latex[length=2.2mm]},thick,draw=navy!70},
+  note/.style={font=\scriptsize\itshape,text=capgray},
+}
+
+% =====================================================================================================
+\begin{document}
+
+% ================================================================= COVER
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.2cm}
+{\fontsize{44}{50}\selectfont\bfseries\color{navy}\ProjName\par}
+\vspace{0.5cm}
+{\Large\color{subblue}Low-Cost Turntable Flying Probe Tester for Bare PCB Electrical Evaluation\par}
+\vspace{0.5cm}
+{\color{accent}\rule{0.42\linewidth}{2pt}\par}
+\vspace{0.3cm}
+{\large\color{capgray}Comprehensive Technical Documentation Report\par}
+\vspace{0.6cm}
+\includegraphics[width=0.82\linewidth]{figures/proto_side.jpg}\par
+\vspace{2pt}
+{\small\itshape\color{capgray}Figure 0.1: \ProjName{} prototype --- side view: acrylic turntable with the board under test,\\
+lift tower, swing arm and the four stepper driver boards\par}
+\vspace{0.6cm}
+\small
+\begin{tabularx}{0.9\linewidth}{|>{\columncolor{labelbg}\bfseries}p{4.2cm}|L|}
+\hline
+Project Title & \ProjName{} --- Low-Cost Turntable Flying Probe Tester \\ \hline
+Category      & Embedded Systems / Robotics / PCB Test Automation \\ \hline
+Platform      & Glyph RP2040 (dual Arm Cortex-M0+) with Raspberry Pi Pico SDK 2.3.1 \\ \hline
+Domain        & Automated bare-PCB electrical testing with an on-device neural-network contact classifier \\ \hline
+Date          & December 2026 \\ \hline
+\end{tabularx}
+\par\vspace{0.6cm}
+{\large\bfseries\color{navy}Team Contact Details\par}
+\vspace{0.25cm}
+\begin{tabularx}{0.9\linewidth}{|>{\columncolor{labelbg}\bfseries}p{3.2cm}|L|}
+\hline
+Team Name     & Zenith RTOS \\ \hline
+Team Member 1 & Roshan Castelino \\ \hline
+Team Member 2 & Lucky Belel \\ \hline
+Team Member 3 & Sunit Dighe \\ \hline
+Team Member 4 & Soham Aney \\ \hline
+\end{tabularx}
+\end{titlepage}
+\setcounter{page}{2}
+
+% ================================================================= CONTENTS
+\tableofcontents
+\clearpage
+
+% ================================================================= 1
+\section{Title of the Project}
+
+\begin{center}
+{\Large\bfseries\color{navy}\ProjName: A Low-Cost Turntable-and-Swing-Arm Flying Probe Tester for Bare PCBs, with Closed-Form Pad-Pair Kinematics and an On-Device Neural Network that Judges Every Probe Touch\par}
+\end{center}
+\vspace{4pt}
+
+\ProjName{} is a two-probe flying probe tester for bare (unpopulated) printed circuit boards. Instead of an XY gantry or robot arms, it uses polar motion. A geared turntable turns the board under test, a swing arm pivots over it, and two rack-driven probes slide along the arm. Because both probe tips lie on one line through the arm pivot, any pair of pads can be reached with a single closed-form pose: a turntable angle, an arm swing angle and two probe distances. A servo-driven lift then lowers both spring-loaded probes onto the pads together.
+
+All motion uses four 28BYJ-48 geared steppers and one MG995 servo, driven by a Glyph RP2040 on a custom two-layer control PCB. The machine itself is laser-cut 3\,mm acrylic plus a few small 3D prints. For every touch the firmware measures the resistance between the two probes. A small multilayer perceptron (MLP) running on the RP2040 then classifies the touch as CONNECTED, OPEN, RESISTIVE or BAD\_CONTACT. A fixed retry rule presses harder or retouches when the reading is doubtful. On the PC side, the tools read the board's Gerbers and IPC-D-356 netlist, choose the continuity and isolation pad pairs, and order them for the shortest machine time. A MuJoCo simulation built from the same CAD source trains the MLP for each new board in about 15 seconds.
+
+% ================================================================= 2
+\section{Problem Statement}
+
+A bare PCB has to be electrically correct before any components are soldered onto it. Every net must be continuous (no opens), and no two nets may touch (no shorts). A fabrication defect such as an over-etched trace, a cracked via, a copper sliver or a solder-mask bridge is invisible to the eye but costs hours of debugging once the board is assembled. Professional manufacturers find these faults with \emph{flying probe testers} (FPTs). These machines move probes onto the pads named in the design's netlist and measure the resistance between them.
+
+For students, small labs and prototype makers, these machines are out of reach for several reasons:
+
+\begin{itemize}
+\item \textbf{Prohibitive cost:} Commercial flying probe testers cost tens to hundreds of thousands of US dollars. Fixture-based (bed-of-nails) testing needs a new custom fixture for every board design.
+\item \textbf{Manual testing does not scale:} Checking a board with a multimeter means finding every pad pair by hand from the layout. It takes minutes per net, depends on the operator, leaves no record, and almost never covers isolation between neighbouring nets.
+\item \textbf{Test planning is expert work:} Deciding which pad pairs prove every net continuous, and which pairs prove that adjacent nets are isolated, needs the netlist and the copper geometry. Without a tool this is slow and error-prone.
+\item \textbf{Unreliable contacts on low-cost hardware:} A cheap probe that lands on the edge of a pad, on solder mask or on an oxidised surface reads as an open circuit. A naive pass/fail threshold then reports a good board as faulty, or hides a short. Low-cost mechanics make this worse, not better.
+\item \textbf{Tight build constraints:} A machine built from venue-store parts, 3\,mm acrylic and small 3D prints has to reach small pads with useful accuracy, using hobby steppers with gear backlash and no position feedback.
+\end{itemize}
+
+As a result, most prototype boards are assembled untested, and bare-board faults surface only as mysterious failures after assembly. There is room for a tester that is cheap enough to build from a parts store, reads the same files that are sent to the PCB fabricator, and can tell a bad board from a bad touch.
+
+% ================================================================= 3
+\section{Objective}
+
+The objective of \ProjName{} is to design, build and validate a low-cost, open, two-probe flying probe tester that automatically checks a bare PCB for opens and shorts, starting from the board's own fabrication files. The specific objectives are:
+
+\begin{itemize}
+\item \textbf{Mechanical design:} A compact polar mechanism (turntable, swing arm, two probe racks and a lift) made from laser-cut 3\,mm acrylic and a few small 3D-printed parts. It must reach pad pairs anywhere on a board up to about $77 \times 77$\,mm (92\,mm long with end supports), using four 28BYJ-48 steppers and one MG995 servo. Every printed part should be quick to make (under three hours each), and the build should fit a student budget.
+\item \textbf{Control electronics:} A two-layer control PCB that carries the Glyph RP2040, the four ULN2003 stepper driver sockets, the lift servo, the limit switches and the probe sensing circuit, with supply protection. It should be built entirely from parts available in the venue store.
+\item \textbf{Embedded firmware:} C firmware on the RP2040 using the Pico SDK. It solves the pad-pair kinematics in closed form, drives all four steppers in coordinated moves, controls the lift, measures each touch, classifies it with an on-device MLP, retries doubtful touches, and returns one JSON line per test over USB.
+\item \textbf{Test planning from design files:} PC tools that read Gerbers and the IPC-D-356 netlist (or the KiCad PCB file). They generate continuity pairs (a spanning tree per net) and isolation pairs (closest reachable pads of neighbouring nets), drop pairs the machine cannot reach, and order the rest for the shortest machine time.
+\item \textbf{Learning the contact, not the board:} Train a compact classifier on simulated touches from a MuJoCo model of this machine, built from the same CAD source. It should be retrainable per board in seconds and loadable over USB, so that a bad contact is recognised and retried instead of being reported as an open.
+\item \textbf{Usable front end:} A browser application that opens Gerbers, shows the board and its pads, drives the machine over Web Serial (home, move, measure, auto-align), and trains a new model for each board that is opened.
+\item \textbf{Open release:} Publish the CAD source, fabrication files, control PCB, firmware, simulator and host software so that others can rebuild and extend the tester.
+\end{itemize}
+
+% ================================================================= 4
+\section{Existing Work}
+
+\subsection{Commercial Flying Probe Testers}
+Industrial flying probe testers from vendors such as SPEA, Takaya, Seica and ATG are the reference for netlist-driven PCB testing. They move four or more probes on high-precision Cartesian stages above (and often below) the board, use fiducial cameras to align the board, and measure resistance, capacitance and other parameters at very high throughput. Their software imports Gerber, ODB++ or IPC-D-356 data and plans the test. These machines are excellent, but they are built for production lines. Their price, size and closed software put them far beyond a student lab.
+
+\subsection{Bed-of-Nails Fixtures}
+Fixture testers press a plate of spring-loaded pins onto every test point at once. They are the fastest option for high-volume production. Each board design, however, needs its own drilled fixture, so the cost and lead time only pay off over long production runs. For a prototype that will be revised next week, a fixture is not practical.
+
+\subsection{Fabricator Electrical Test}
+Many PCB fabricators offer an electrical test (``E-test'') of bare boards, using their own flying probe or fixture machines. For low-cost prototype orders this is often an optional extra, it covers only the fabricator's own process, and the designer usually receives just a pass/fail stamp. It does not help with boards that are already in hand, and it cannot be repeated after rework.
+
+\subsection{Manual Testing}
+In practice, prototype boards are checked by hand with a multimeter in continuity mode. Manual testing needs no capital, but it is slow, the coverage depends on the operator, the results are not recorded, and isolation between neighbouring nets is rarely tested at all. These are the shorts that fabrication defects most often cause.
+
+\subsection{Academic and Open-Source Efforts}
+Hobbyist and student projects have shown low-cost probing machines: CNC or 3D-printer gantries carrying a probe, and robot-arm prototypes using hobby servos and parallel linkages. These efforts prove the idea, but they usually stop at moving a probe to a coordinate and reading a voltage. They tend to depend on servo accuracy without feedback, use a single fixed voltage threshold, and rely on manual or language-model test planning without a netlist-based coverage guarantee. Treating the \emph{quality of each contact} as something to measure and act on is, to our knowledge, missing from open-source designs.
+
+% ================================================================= 5
+\section{Gap Analysis}
+
+Comparing the existing approaches shows where \ProjName{} fits:
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{3.2cm}|L|L|L|L|}
+\hline
+\hdrow \hd{Feature / Capability} & \hd{Commercial FPT} & \hd{Bed-of-Nails} & \hd{Manual DMM} & \hd{\ProjName} \\ \hline
+Cost & Tens to hundreds of thousand USD & Fixture per design & Low & Under Rs 8,000 (about USD 95) \\ \hline
+Open design & No & No & N/A & Yes \\ \hline
+Automated positioning & Yes (Cartesian) & Fixed pins & No & Yes (polar: turntable + swing arm + racks) \\ \hline
+Design file input & Gerber / ODB++ / IPC-D-356 & Custom & None & Gerber + IPC-D-356 / KiCad PCB \\ \hline
+Test plan generation & Yes & Fixed by fixture & Manual & Automatic: spanning-tree continuity + neighbour isolation, 2-opt ordering \\ \hline
+Judges contact quality & Yes (proprietary) & Partly & Operator & On-device MLP, 4 classes, retry rule \\ \hline
+Board-specific tuning & Vendor software & Per fixture & No & MLP retrained per board in simulation ($\approx$15\,s) \\ \hline
+Prototype friendly & Limited & No & Yes & Yes \\ \hline
+Community extensible & No & No & N/A & Yes \\ \hline
+\end{tabularx}
+\caption{Comparative analysis of PCB testing approaches}
+\end{table}
+
+The key gaps are: (1) no accessible tester starts from the files already sent to the fabricator and \emph{guarantees} coverage of every net and every neighbouring pair of nets; (2) low-cost probing machines treat every reading as the truth, so a missed pad becomes a false ``open''; (3) cheap machines need either expensive accurate motion or an honest way to cope with inaccurate motion; and (4) nothing in this price range can be retuned for a new board without first collecting labelled data on real hardware.
+
+% ================================================================= 6
+\section{Novelty and Innovation}
+
+\ProjName{} brings together the following ideas:
+
+\begin{itemize}
+\item \textbf{Polar two-probe mechanism with a closed-form solution:} The turntable turns the board, and both probe tips sit on one line through the swing-arm pivot. Any pad pair can therefore be reached by rotating the board until the line through the two pads passes through the pivot. The pose has an exact closed-form solution (Section~\ref{sec:kin}), with no iteration and no lookup table. Of all pad pairs on a $70\times60$\,mm board that are 8.6--30\,mm apart, 98\,\% are reachable.
+\item \textbf{Coordinated multi-axis stepping:} All four steppers move together using Bresenham interpolation with a shared acceleration ramp. They start and finish at the same instant, and the gap between the two probe noses changes linearly, so the noses can never collide partway through a move.
+\item \textbf{An on-device neural network that judges the touch:} Each touch is reduced to six features: the mean, spread, minimum, maximum and drift of 64 ADC samples, and the logarithm of the resistance. A 6--12--4 MLP (148 parameters) classifies the touch on the RP2040 in a few microseconds. A fixed, non-learned rule acts on the result: accept a confident answer, press 0.5\,mm harder after a bad contact, retouch when unsure, and stop after four touches. The verdict (PASS / FAIL / RETEST) is therefore never left to the network alone.
+\item \textbf{Per-board training in a physics simulation built from the CAD:} \code{firmware/sim} builds a MuJoCo model of the machine directly from \code{hardware/cad/model.py}, with the actual board on the turntable. It simulates about 900 reachable pad pairs with pogo-spring dynamics, servo slew, board bow and tilt, homing errors, dirty pads and open, short and leaky nets. It then trains, tests and exports the model. The web app sends the new model to the tester over USB, with no reflashing.
+\item \textbf{One source of truth:} The same Python CAD description generates the laser-cut DXFs, the printed STLs, the Onshape model, the simulator geometry and the firmware's machine constants. The control PCB's schematic and layout are both generated from one Python file (\code{design.py}). The firmware and the PC tools share identical kinematics code.
+\item \textbf{Netlist-driven, coverage-aware planning:} Continuity is tested along a minimum spanning tree of each net, so every pad is proven connected. Isolation is tested between every pair of nets that come within 3\,mm of each other. Pairs the machine cannot reach are reported, never silently skipped. The test order is optimised for actual motor time (nearest-next followed by 2-opt).
+\item \textbf{Auto-align by touching:} The board offset (the parameter that matters most for accuracy) is found by the machine itself. It probes two pads of the same net while shifting the assumed offset in 0.2\,mm steps, and takes the middle of the range that reads CONNECTED.
+\end{itemize}
+
+% ================================================================= 7
+\section{Project Description}
+
+\subsection{System Architecture Overview}
+
+\ProjName{} has three tiers: the mechanical platform, the embedded controller, and the host software. The mechanical platform is a geared turntable, a swing arm with two probe racks, and a servo lift. The embedded controller is a Glyph RP2040 on the custom control PCB. It runs a deterministic, single-threaded command loop: each serial command runs to completion before the next one is read, which keeps motion and measurement timing predictable. The host software is a set of Python command-line tools plus a browser application. Both read the board's fabrication files, plan the test, and send one command per pad pair over USB serial.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.5mm]
+\node[font=\bfseries\color{navy}] (t) {Software Architecture --- Layered Design};
+\node[layer=dgreen,below=3mm of t] (a) {Host PC: web app (Web Serial) / host.py (pyserial)};
+\node[layer=dblue,below=of a] (b) {USB serial line protocol: one command in, one JSON line out};
+\node[layer=dred,below=of b] (c) {Command loop and settings (main.c, flash storage)};
+\node[layer=dyellow,below=of c] (d) {Pad-pair test: touch, classify, retry, verdict (tester.c)};
+\node[layer=dpurple,below=of d] (e) {Kinematics, homing, coordinated moves (motion.c)};
+\node[layer=dteal,below=of e] (f) {MLP contact classifier 6--12--4 (ml.c)};
+\node[layer=dorange,below=of f] (g) {Drivers: half-step steppers, 50\,Hz servo PWM, ADC features (hw.c)};
+\node[layer=dgray,below=of g] (h) {RP2040 hardware: GPIO, PWM slice, 12-bit ADC, flash};
+\begin{scope}[on background layer]
+\node[draw=rulegray,fill=white,fit=(t)(h),inner sep=8pt] {};
+\end{scope}
+\end{tikzpicture}
+\caption{\ProjName{} software architecture --- layered design}
+\end{figure}
+
+The system works on a command-response model. The host sends a line such as \code{PAIR 7 -3.2 4.0 9.9 -1.5 C} (``test these two pads, which should be connected''). The firmware solves the pose, moves, touches, measures and classifies, retries if necessary, and replies with one JSON line containing the class, confidence, resistance, number of touches and the verdict. The host collects the replies into a results file.
+
+\subsection{Mechanical Design --- Turntable, Swing Arm and Lift}
+
+The machine is a polar positioner. Figure~\ref{fig:cad} shows the CAD model and Figure~\ref{fig:geom} the geometry from above.
+
+\begin{itemize}
+\item \textbf{Base plate:} $218\times180$\,mm, 3\,mm acrylic. Every other part bolts to it.
+\item \textbf{Turntable:} A 78-tooth, module-1.5 gear disc (117\,mm pitch diameter) laser cut from 3\,mm acrylic. Its four radial slots hold the printed PCB clamps. It turns on an M4\,$\times$\,30 bolt through a printed hub and rests on the tops of three M3\,$\times$\,25 screws, 22\,mm above the base. A 28BYJ-48 with an 18-tooth printed gear drives it (ratio 18:78).
+\item \textbf{Lift:} A printed lift tower guides a square lift column with six rack teeth. The MG995 servo, screwed into the tower, drives the column through a 20-tooth gear on its horn, raising or lowering the whole arm by 0--10\,mm.
+\item \textbf{Swing arm:} The arm plate carries a 60-tooth gear sector. It pivots on an M4 bolt on top of the lift column, 100\,mm from the turntable centre, and swings $\pm25^\circ$, driven by a 28BYJ-48 on the swing motor plate (ratio 18:60).
+\item \textbf{Probe racks:} Two racks run in a closed acrylic channel formed by the arm plate, a centre strip, two side strips and the arm cover (Section~\ref{sec:racks}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\linewidth]{figures/cad_full.png}\hfill
+\includegraphics[width=0.49\linewidth]{figures/cad_cover_off.png}
+\caption{CAD model generated from \texttt{model.py}. Left: full machine (red turntable with board and clamps, lift tower and servo, blue arm cover with the two rack motors). Right: arm cover removed, showing the two orange probe racks, their 18T pinions and the swing gear sector.}
+\label{fig:cad}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.052]
+  \fill[navy!5] (-75,-75) rectangle (165,60);
+  \node[font=\bfseries\color{navy}] at (45,53) {Polar Geometry --- Top View (mm)};
+  % turntable
+  \draw[draw=red!60!black,fill=red!8,thick] (0,0) circle (58.5);
+  \node[font=\scriptsize,color=red!60!black] at (-40,-50) {turntable, 78T};
+  % board
+  \draw[draw=green!45!black,fill=green!10,rotate=-20] (-35,-30) rectangle (35,30);
+  \node[font=\scriptsize,color=green!35!black,rotate=-20] at (-18,18) {board under test};
+  \fill (0,0) circle (1.2);
+  \node[font=\scriptsize,below left] at (0,0) {O};
+  % pivot and arm direction (swing 12 deg)
+  \coordinate (P) at (100,0);
+  \draw[dashed,rulegray] (P) -- (0,0);
+  \draw[very thick,subblue] (P) -- ($(P)+(192:140)$);
+  \fill[navy] (P) circle (2);
+  \node[font=\scriptsize,right] at (102,4) {arm pivot P};
+  \draw[->,accent] ($(P)+(180:28)$) arc[start angle=180,end angle=192,radius=28];
+  \node[font=\scriptsize,color=accent] at ($(P)+(186:36)$) {$\varphi$};
+  % probe tips (r2 = 75 near, r1 = 110 far)
+  \coordinate (T2) at ($(P)+(192:75)$);
+  \coordinate (T1) at ($(P)+(192:110)$);
+  \fill[red!70!black] (T2) circle (2.2); \fill[red!70!black] (T1) circle (2.2);
+  \node[font=\scriptsize,above] at ($(T2)+(0,2)$) {pad A, probe 2};
+  \node[font=\scriptsize,below] at ($(T1)+(0,-2)$) {pad B, probe 1};
+  % distances
+  \draw[<->,navy] ($(P)+(192:0)+(282:9)$) -- ($(T2)+(282:9)$) node[midway,below,font=\scriptsize,sloped] {$r_2$ (near)};
+  \draw[<->,navy] ($(P)+(282:19)$) -- ($(T1)+(282:19)$) node[midway,below,font=\scriptsize,sloped] {$r_1 = r_2 + L$ (far)};
+  \draw[<->,thin] (0,-63) -- (100,-63) node[midway,below,font=\scriptsize] {$S = 100$};
+  % table angle
+  \draw[->,thick,red!60!black] (0,0)++(60:66) arc[start angle=60,end angle=100,radius=66];
+  \node[font=\scriptsize,color=red!60!black] at (100:73) {$\theta$};
+\end{tikzpicture}
+\caption{Polar geometry. The turntable (angle $\theta$) turns the board until the line through pads A and B passes through the arm pivot P. The arm swings by $\varphi$ to lie along that line, and the racks set the tip distances $r_2$ and $r_1$.}
+\label{fig:geom}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{4.6cm}|P{3.2cm}|L|}
+\hline
+\hdrow \hd{Parameter} & \hd{Value} & \hd{Description} \\ \hline
+$S$ & 100\,mm & Turntable centre to arm pivot \\ \hline
+Gear module & 1.5 & All gears and racks (20$^\circ$ involute) \\ \hline
+Table drive & 18T : 78T & Turntable gear ratio (4.33:1) \\ \hline
+Swing drive & 18T : 60T sector & Arm swing ratio (3.33:1), $\pm25^\circ$ \\ \hline
+Rack drive & 18T pinion & 84.82\,mm of rack travel per motor turn \\ \hline
+Probe tip distance $r$ & 62--138\,mm & Travel of each tip from the pivot \\ \hline
+Minimum nose gap & 8.6\,mm & Closest the two probe noses may come (minimum pad spacing) \\ \hline
+Lift & 0--10\,mm, 20T pinion & 0.2618\,mm per servo degree \\ \hline
+28BYJ-48 output & 4075.77 half-steps/turn & 63.68:1 gearbox; calibrated value, not the often-quoted 4096 \\ \hline
+\end{tabularx}
+\caption{Machine geometry parameters (from \texttt{hardware/cad/model.py} and \texttt{config.h})}
+\end{table}
+
+\subsection{Probe Racks}
+\label{sec:racks}
+Each probe is carried by a rack built from five glued layers of 3\,mm laser-cut acrylic: three rack layers with 21 teeth and two nose layers that hold the probe spring. The two racks are the same parts, one turned over, so both probe tips sit exactly on the arm's centre line. The racks slide in a closed channel. Washers under the arm cover give 0.5\,mm running play, and the channel can be oiled, so friction stays low with no plastic flex. Each rack is driven by its own 28BYJ-48 and 18T pinion mounted on the arm cover. The probe pin passes through a square hole in the rack layers and is pushed down by a 5\,mm spring, held on by an M2 washer. A laser-cut cap with a wire slot closes each nose and guides the probe wire.
+
+Probe 1 always takes the pad farther from the pivot and probe 2 the nearer one. The noses can never come closer than 8.6\,mm, which sets the closest pad pair that can be tested. Because the probes have no limit switches, they are homed by driving each rack against its mechanical stop. Probe 2 stops against the front of the arm, and probe 1 against the nose of probe 2. A 28BYJ-48 harmlessly skips steps when stalled.
+
+\subsection{Probe Actuation --- the Lift}
+Rather than giving each probe its own vertical actuator, the MG995 servo lifts the entire arm. Both probes touch down together and with the same force. The lift height is calibrated so that \code{lift_touch_mm} (default 3\,mm) is the height at which both pins just touch the board. A touch lowers the arm a further \code{lift_press_mm} (1\,mm) to compress the probe springs, and up to 2\,mm more when the classifier reports a bad contact. Between moves the arm rises to \code{lift_clear_mm} (10\,mm). The firmware ramps the lift at 10\,mm/s in 5\,ms steps instead of jumping, which gives gentle, repeatable touches without ringing.
+
+\subsection{Pad-Pair Kinematics (Inverse Kinematics)}
+\label{sec:kin}
+The task is to find the turntable angle $\theta$, swing angle $\varphi$ and tip distances $r_1, r_2$ that place the two probe tips on pads $A$ and $B$. Pad coordinates are given in the turntable frame at $\theta = 0$, with the arm pivot at $(S, 0)$. Since both tips lie on a ray from the pivot, the line through $A$ and $B$ must, after the table turns, pass through the pivot. Let $a$ be the pad nearer the pivot and $b$ the other:
+\begin{align*}
+L &= \lVert b - a \rVert, \qquad \hat u = (b - a)/L \\
+\sin\varphi &= -\,\frac{a_x \hat u_y - a_y \hat u_x}{S} \qquad \text{(the line's signed distance from the table centre)} \\
+r_2 &= S\cos\varphi + a\cdot\hat u, \qquad r_1 = r_2 + L \\
+\theta &= \big(180^\circ + \varphi - \operatorname{atan2}(\hat u_y, \hat u_x)\big) \bmod 360^\circ
+\end{align*}
+The solver tries both assignments of the two pads ($a = A$ and $a = B$). It accepts a pose only if $L \ge 8.6$\,mm, $|\varphi| \le 25^\circ$, $r_2 \ge 62$\,mm and $r_1 \le 138$\,mm. Since the resistance between two pads does not depend on which probe touches which, \code{kin_solve_near()} solves both ways and keeps the pose with the shorter turntable rotation from the current position, which is often 10$^\circ$ instead of half a turn. The same equations appear in \code{motion.c} (firmware), \code{host.py} (planning) and \code{probe_math.py} (CAD), and the simulator reads them from the C source. Appendix~A gives the forward kinematics used to check the solution.
+
+\subsection{Motor Mapping and Control}
+Every axis is converted between machine units and logical half-steps using the calibrated \code{steps_per_rev}. The step count is kept relative to each axis's home position, and a per-axis direction setting ($\pm1$) corrects motors that turn the other way without any rewiring. The resulting resolutions are:
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{2.6cm}|P{2.1cm}|P{2.7cm}|P{2.2cm}|L|}
+\hline
+\hdrow \hd{Axis} & \hd{Driver} & \hd{GPIO (IN1--IN4)} & \hd{Ratio} & \hd{Resolution per half-step} \\ \hline
+Turntable & ULN2003 (J4) & 12, 13, 4, 7 & 18:78 & 0.0204$^\circ$ (0.014\,mm at 40\,mm radius) \\ \hline
+Arm swing & ULN2003 (J5) & 6, 5, 8, 3 & 18:60 & 0.0265$^\circ$ (0.064\,mm at 138\,mm) \\ \hline
+Probe 1 rack & ULN2003 (J6) & 21, 20, 29, 28 & 18T pinion & 0.0208\,mm \\ \hline
+Probe 2 rack & ULN2003 (J7) & 27, 25, 24, 23 & 18T pinion & 0.0208\,mm \\ \hline
+Lift (MG995) & PWM, GPIO 0 & 0 & 20T pinion & 11.1\,\textmu s per degree = 0.262\,mm \\ \hline
+Limit switches & --- & 2 (swing), 1 (table) & --- & Internal pull-up, switch COM+NO to GND \\ \hline
+Probe sense & ADC0 & 26 & --- & 12-bit, 0.81\,mV per count \\ \hline
+\end{tabularx}
+\caption{Actuator and sensor assignments with step resolution}
+\end{table}
+
+The commanded resolution is far finer than the mechanical accuracy, which is limited by gear backlash, the 28BYJ-48 gearbox and how accurately the board is placed. This is why the design focuses on calibration (Section~\ref{sec:workflow}) and on recognising a bad touch, rather than on finer steps.
+
+\subsection{Workspace Analysis}
+The reachable workspace follows from the rack travel and the swing range. For a fixed turntable angle, the tips can be anywhere in an annular sector around the pivot, with radius 62--138\,mm and an angle of $\pm25^\circ$ about the line to the table centre. Turning the table sweeps this sector over the whole board. \code{host.py} computes the resulting reach: a pad can be probed if it lies within \textbf{59.5\,mm} of the turntable centre (paired with a partner pad 9--76\,mm away).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.045]
+  \fill[navy!5] (-80,-80) rectangle (170,70);
+  \node[font=\bfseries\color{navy}] at (45,62) {Reachable Region};
+  \coordinate (P) at (100,0);
+  \fill[subblue!25] ($(P)+(155:62)$) arc[start angle=155,end angle=205,radius=62] -- ($(P)+(205:138)$) arc[start angle=205,end angle=155,radius=138] -- cycle;
+  \draw[subblue] ($(P)+(155:62)$) arc[start angle=155,end angle=205,radius=62] -- ($(P)+(205:138)$) arc[start angle=205,end angle=155,radius=138] -- cycle;
+  \draw[red!60!black,thick] (0,0) circle (58.5);
+  \draw[accent,very thick,dashed] (0,0) circle (59.5);
+  \draw[green!45!black,dashed] (-38.5,-38.5) rectangle (38.5,38.5);
+  \fill (0,0) circle (1.2); \fill[navy] (P) circle (2);
+  \node[font=\scriptsize,right] at (102,3) {pivot};
+  \node[font=\scriptsize,color=subblue,align=center] at (100,-50) {tip region at one table angle\\$r$ = 62--138 mm, $\varphi = \pm 25^\circ$};
+  \node[font=\scriptsize,color=accent,align=center] at (-48,-68) {reach: 59.5 mm from the table centre};
+  \node[font=\scriptsize,color=green!35!black] at (0,44) {77 $\times$ 77 mm clamp limit};
+\end{tikzpicture}
+\caption{Workspace. The blue sector is where the tips can be for one table angle. Turning the table sweeps it over a disc of radius 59.5\,mm (orange).}
+\end{figure}
+
+Board size is limited by the clamps, not by reach. The four printed clamps sit in the turntable slots and hold edges 39--77\,mm apart. Longer boards, up to 92\,mm, are held by two screwed clamps on the long edges, with the other two clamps standing loose as end supports. \code{host.py board} prints exactly how to clamp a given board. For example, the $84.75\times67$\,mm control PCB is held on its long edges, with each end 17.6\,mm in from the turntable rim. A Monte-Carlo check over 200{,}000 random pad pairs on a $70\times60$\,mm board found 89.9\,\% of all pairs reachable, and 98.0\,\% of neighbour pairs (8.6--30\,mm apart, the kind the planner actually uses).
+
+% ================================================================= 8
+\section{List of Components and Software}
+
+\subsection{Hardware Components}
+Prices are from the venue store list, in Indian rupees (Rs).
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{4.0cm}|P{3.0cm}|P{1.4cm}|P{1.4cm}|L|}
+\hline
+\hdrow \hd{Component} & \hd{Specification} & \hd{Qty} & \hd{Each (Rs)} & \hd{Purpose} \\ \hline
+Glyph 2040 board & RP2040, USB-C & 1 & 599 & Controller, powered by the laptop \\ \hline
+28BYJ-48 stepper + ULN2003 driver & 5\,V, 63.68:1 gearbox & 4 (+1 spare) & 299 & Turntable, arm swing, two probe racks \\ \hline
+MG995 servo & Metal gear, 50\,Hz PWM & 1 & 499 & Lift \\ \hline
+Custom control PCB & 2 layers, $84\times66$\,mm, FR4 1.6\,mm & 1 & \fillin{quote} & Carries everything below \\ \hline
+SMBJ5.0A TVS diode & SMB & 1 & 31 & Spike and reverse-supply protection \\ \hline
+220\,\textmu F 50\,V capacitor & Radial, 10\,mm & 2 & 29 & Steadies the motor supply \\ \hline
+Resistors & 4.7\,k, 2.2\,k, 10\,k & 4 & 2 & Probe pull-up, LED, ADC protection \\ \hline
+5\,mm green LED & --- & 1 & 6 & Motor power indicator \\ \hline
+Headers and screw terminals & 2.54\,mm, 5\,mm & --- & 24--29 & Sockets for Glyph and drivers, 5\,V in, probes \\ \hline
+Limit switch KW11-3Z & Lever, COM/NO & 2 & 29 & Turntable and swing home (optional) \\ \hline
+Springs & 5\,mm $\times$ 10\,mm & 3 & 10 & Probe contact force \\ \hline
+5\,V 2\,A USB charger + USB plug & USB-A & 1 & own + 19 & Motor and servo supply \\ \hline
+Jumper wires, hookup wire & M-F, 20 pcs & 2 packs & 59 & Drivers, switches; two jumpers are the probes \\ \hline
+Screws, nuts, washers, standoffs & M2, M3, M4 & 95 & --- & Full list in \code{BOM_screws.xlsx} (Rs 652) \\ \hline
+\end{tabularx}
+\caption{Hardware bill of materials (summary of \texttt{hardware/bom/BOM\_parts.xlsx})}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{4.0cm}|P{2.6cm}|P{2.2cm}|L|}
+\hline
+\hdrow \hd{Fabricated part} & \hd{Process} & \hd{Qty} & \hd{Notes} \\ \hline
+Base plate, turntable (78T), arm plate with swing sector, arm centre strip, arm side strips, arm cover, swing motor plate & Laser cut, 3\,mm acrylic & 8 & All DXFs nest on one $472\times254$\,mm sheet \\ \hline
+Rack layers, probe nose layers, probe caps, cover spacers & Laser cut, 3\,mm acrylic & 6 / 4 / 2 / 8 & Glued into two five-layer racks \\ \hline
+Table hub, lift tower, lift column, lift gear (20T), motor gears (18T), PCB clamps & 3D print, PLA, 0.2\,mm layers, 15\,\% infill & 1/1/1/1/4/4 & About 40\,g in total; each part designed to print in under three hours \\ \hline
+\end{tabularx}
+\caption{Laser-cut and 3D-printed parts}
+\end{table}
+
+\textbf{Cost summary:} Purchased components come to about Rs 4,300 including a spare motor, plus Rs 652 of fasteners. 3D printing is about Rs 650--1,200 (Rs 16 per gram, or one 75\,g block), and laser cutting is about Rs 500 (\fillin{confirm quote}). With the PCB (budget Rs 2,000, \fillin{actual quote}), the whole tester costs under Rs 8,000, roughly USD 95.
+
+\subsection{Software and Tools}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{4.2cm}|P{3.6cm}|L|}
+\hline
+\hdrow \hd{Software / Tool} & \hd{Version} & \hd{Purpose} \\ \hline
+Raspberry Pi Pico SDK & 2.3.1 (with TinyUSB) & Firmware framework: GPIO, PWM, ADC, flash, USB CDC \\ \hline
+Arm GNU Toolchain & GCC 14.2 & Cross-compiler (builds with no warnings) \\ \hline
+CMake + Ninja, picotool & CMake 3.13+, picotool 2.3.1 & Build system, UF2 flashing \\ \hline
+VS Code + Raspberry Pi Pico extension & Current & One-click import, build and flash \\ \hline
+Python & 3.11 & Host tools, planner, trainer, simulator, CAD scripts \\ \hline
+NumPy & 2.4 & MLP training, CAD geometry \\ \hline
+MuJoCo & 4.2 & Physics simulation of the machine for training data \\ \hline
+pyserial & Current & USB serial from \code{host.py} \\ \hline
+KiCad & 10.0 & Control PCB schematic, layout, ERC/DRC, Gerbers \\ \hline
+Onshape (REST API) & v10 API & Parametric CAD model and assembly, built by script \\ \hline
+Bambu Studio & --- & Slicing the 3MF print plates \\ \hline
+HTML / CSS / JavaScript, Web Serial API & Edge or Chrome & Browser front end; no framework, no install \\ \hline
+\end{tabularx}
+\caption{Software and development tools}
+\end{table}
+
+% ================================================================= 9
+\section{Methodology}
+
+\subsection{Embedded Firmware Architecture}
+The firmware is written in C for the RP2040 using the Pico SDK. It is organised as small modules with one job each:
+
+\begin{lstlisting}
+firmware/
+  CMakeLists.txt, pico_sdk_import.cmake   Pico SDK build -> build/ps10_tester.uf2
+  src/config.h       pins, machine constants, calibrated-settings struct
+  src/hw.c/.h        steppers (half-step), lift servo (PWM), probe ADC -> 6 features
+  src/motion.c/.h    pad pair -> pose (closed form), homing, coordinated moves
+  src/tester.c/.h    one pad-pair test: touch, classify, retry, verdict
+  src/main.c         USB command loop, settings table, flash storage
+  src/ml/ml.c/.h     MLP 6 -> 12 -> 4 classifier, model upload over USB
+  src/ml/model_weights.h   generated by the trainer, never edited by hand
+\end{lstlisting}
+
+At boot, \code{main()} starts USB serial, loads default settings and then overwrites them with any calibration stored in flash. It initialises the steppers and limit-switch inputs, the servo PWM and the ADC, raises the lift to travel height, and prints a boot line saying whether stored settings were found. It then enters the command loop. Characters are collected into a line; when a newline arrives, the line is split into tokens and the command runs to completion before the next one is read.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{2.2cm}|P{3.6cm}|L|}
+\hline
+\hdrow \hd{Module} & \hd{Key functions} & \hd{Role and timing} \\ \hline
+main.c & \code{run()}, \code{persist_save/load} & Parses one line, dispatches it, prints one JSON reply; polls USB every 100\,ms when idle \\ \hline
+tester.c & \code{tester_pair()} & Homed check, board offset, pose, move, touch-and-decide loop (at most 4 touches) \\ \hline
+motion.c & \code{kin_solve_near()}, \code{motion_goto()}, \code{motion_home()} & Closed-form pose, shorter table turn, homing by switch, by hand (\code{HOME HERE}) or by stall \\ \hline
+hw.c & \code{steppers_move()}, \code{lift_set()}, \code{probe_measure()} & 1.2--3\,ms half-step period with ramp; 50\,Hz servo with 10\,mm/s ramp; 64 ADC samples at 20\,\textmu s \\ \hline
+ml.c & \code{classify()}, \code{ml_stage()}, \code{ml_use()} & MLP inference in a few \textmu s; staging and atomic switch-over of a model sent over USB \\ \hline
+\end{tabularx}
+\caption{Firmware modules}
+\end{table}
+
+\subsection{Software Module Deep Dive}
+
+\subsubsection{hw.c --- Steppers, Servo and Probe}
+\textbf{Steppers.} Each 28BYJ-48 is driven through a ULN2003 in half-step mode using an eight-entry phase table. \code{stepper_t} holds the four pins, the logical position in half-steps, the current phase and a pointer to the calibrated direction. \code{steppers_move()} moves any set of motors together with Bresenham interpolation: the motor with the longest move sets the pace, and every other motor gets its proportional share of steps, so they all arrive together. The step period ramps linearly from 3000\,\textmu s to 1200\,\textmu s over the first 200 steps and back down over the last 200. 1200\,\textmu s is the fastest period at which a 28BYJ-48 on 5\,V steps reliably. An optional stop callback ends a move early, which is how homing reads the limit switches. Coils are re-energised at their current phase before every move and can be switched off (\code{RELEASE}) to save heat.
+
+\textbf{Lift servo.} One PWM slice is clocked at 1\,MHz (system clock / 125) with a wrap of 19999, giving a 50\,Hz frame and 1\,\textmu s resolution. \code{lift_set(mm)} converts height to pulse width as $t = t_0 + (\mathrm{mm}/0.2618)\cdot 11.1$\,\textmu s, ramps there in 5\,ms steps at 10\,mm/s, clamps to 400--2600\,\textmu s, and waits 250\,ms for the servo to settle.
+
+\textbf{Probe measurement.} \code{probe_measure()} takes 64 samples of ADC0, 20\,\textmu s apart, and reduces them to the six-element feature vector that the classifier uses. The order of the features is fixed by an enum in \code{hw.h}, and the trainer reads the same order.
+
+\subsubsection{motion.c --- Kinematics, Homing and Moves}
+\code{motion_goto()} refuses to move unless the machine is homed and the pose is within every travel limit. It first lifts the arm to travel height if it is below it. It turns the table the shorter way round (nothing on the turntable has a cable, so it can rotate freely). It then moves all four steppers together. Because the racks move in straight-line proportion, the nose gap $r_1 - r_2$ changes linearly from its start value to its end value. Both values are at least 8.6\,mm, so the noses cannot close up during a move.
+
+Homing works in three ways. If limit switches are fitted, \code{HOME} drives the table and the arm towards them, backing off first if a switch is already pressed. Without switches (the current build), the operator sets the table to a tape mark and points the arm at the table centre with the power off, then sends \code{HOME HERE}. Before power-off, \code{PARK} returns the table and arm to exactly $0^\circ$, so the next \code{HOME HERE} lands on the same zero. In both cases the probes are homed by driving each rack 90\,mm towards the pivot until it stalls against its stop, and are then parked 2--3\,mm clear of it.
+
+\subsubsection{tester.c --- One Pad-Pair Test}
+\code{tester_pair()} adds the calibrated board offset (\code{board_dx_mm}, \code{board_dy_mm}) to both pads, solves the pose, moves, and runs the touch-and-decide loop described in Section~\ref{sec:decide}. With \code{LOG 1}, every touch also prints its six features, class and confidence. This is the raw material for retraining the classifier on real touches.
+
+\subsubsection{ml.c --- On-Device Classifier}
+\code{classify()} standardises the six features with the stored mean and standard deviation, then runs a 12-neuron ReLU hidden layer and a 4-way softmax. It returns the most likely class, its probability (the confidence) and all four probabilities. A new model of 148 parameters can be sent over USB as \code{MLP i v1 .. v8} lines. The parameters are staged separately, with a bitmask marking which ones have arrived. \code{MLP USE id} switches to the new model only if every parameter is present and every standard deviation is positive, so a half-received model can never be used. The new model stays active until power-off; \code{MLP BUILTIN} reverts to the compiled-in weights.
+
+\subsubsection{main.c --- Settings and Flash Storage}
+Sixteen calibrated values (stepper directions, steps per revolution, home angles and distances, lift heights, servo constants and the board offset) can be changed with \code{SET name value} and are kept in the last 4\,KB sector of flash. The stored block carries a magic number (\code{"PS10"}), the size of the settings structure and an FNV-1a checksum. Data from a different firmware layout or a corrupted write is therefore ignored rather than misread. Flashing a new UF2 does not touch this sector, so calibration survives firmware updates.
+
+\subsection{Touch-and-Decide Logic}
+\label{sec:decide}
+The verdict for each pad pair comes from a short, deterministic loop around the classifier:
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=5mm and 10mm]
+\node[st] (in) {\textbf{PAIR id A B expect}};
+\node[st,below=of in] (pose) {Homed? Add board offset, \code{kin_solve_near()}};
+\node[st,below=of pose] (go) {\code{motion_goto()}: lift to 10 mm, four steppers together};
+\node[st,below=of go] (touch) {Touch: lower to touch $-$ press $-$ extra, wait 120 ms};
+\node[st,below=of touch] (meas) {Measure 64 samples $\rightarrow$ 6 features $\rightarrow$ MLP};
+\node[dec,below=6mm of meas] (ok) {confident ($\ge 0.8$) and not BAD\_CONTACT, or 4th touch?};
+\node[st,below=6mm of ok] (out) {Lift, verdict, one JSON line};
+\node[st,text width=3.4cm,right=8mm of ok] (retry) {\textbf{Retry}\\BAD\_CONTACT: press 0.5 mm harder (at most 2 mm)\\otherwise: lift and retouch};
+\node[st,text width=2.4cm,left=8mm of pose,fill=dred,draw=red!60!black] (err) {error / SKIP};
+\draw[arr] (in) -- (pose); \draw[arr] (pose) -- (go); \draw[arr] (go) -- (touch); \draw[arr] (touch) -- (meas);
+\draw[arr] (meas) -- (ok); \draw[arr] (ok) -- node[right,font=\scriptsize]{yes} (out);
+\draw[arr] (ok) -- node[above,font=\scriptsize]{no} (retry);
+\draw[arr] (retry.north) |- (touch.east);
+\draw[arr] (pose.west) -- (err.east);
+\node[font=\scriptsize,align=center,above=1mm of err] {not homed /\\unreachable};
+\end{tikzpicture}
+\caption{Touch-and-decide flow in \texttt{tester.c}}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{3.0cm}|L|P{3.6cm}|}
+\hline
+\hdrow \hd{Step} & \hd{Action} & \hd{Duration} \\ \hline
+Solve & Board offset, closed-form pose, choice of shorter table turn & $<$1\,ms \\ \hline
+Move & Lift to 10\,mm if lower, then all four steppers together & Longest axis at up to 833 half-steps/s \\ \hline
+Touch & Lift ramps 10\,mm $\rightarrow$ 2\,mm, servo settles, contact settles & 0.8 + 0.25 + 0.12\,s \\ \hline
+Measure + classify & 64 samples at 20\,\textmu s, features, MLP & $\approx$1.5\,ms \\ \hline
+Retry (if needed) & PRESS: 0.5\,mm deeper; RETOUCH: lift 1.5\,mm and touch again & $\approx$0.4--1.1\,s each \\ \hline
+Untouch & Lift to touch height + 1.5\,mm & 0.25 + 0.25\,s \\ \hline
+Report & One JSON line with class, confidence, ohms, volts, touches, verdict, ms & --- \\ \hline
+\end{tabularx}
+\caption{Steps of one pad-pair test and their duration (from the firmware constants)}\label{tab:steps}
+\end{table}
+
+The verdict rule is fixed and easy to audit. For an expected-connected pair (\code{C}), CONNECTED is PASS and anything else is FAIL. For an expected-open pair (\code{O}), OPEN is PASS. A final BAD\_CONTACT is always RETEST, never PASS or FAIL. For a \code{?} pair the class is reported as INFO.
+
+\subsection{Electrical Measurement}
+The measurement is a simple voltage divider. \code{PROBE_A} is pulled up to 3.3\,V through $R_1$, and the other probe is ground. The resistance $R_x$ between the two pads under test therefore sets the voltage seen by the ADC through the 10\,k$\Omega$ protection resistor $R_2$:
+\[
+V = 3.3\,\mathrm{V}\cdot\frac{R_x}{R_x + R_1}, \qquad R_x = R_1 \cdot \frac{V}{3.3\,\mathrm{V} - V}, \qquad R_1 = 2.35\,\mathrm{k\Omega}.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[scale=0.9,transform shape]
+\draw (0,4.4) node[above]{3V3} to[R, l_=$R_1 = 2.35\,\mathrm{k\Omega}$] (0,2.2) node[circ]{} node[left=6pt]{PROBE\_A};
+\draw (0,2.2) to[R, l=$R_2 = 10\,\mathrm{k\Omega}$] (4,2.2) node[right]{ADC0 (GPIO 26)};
+\draw (0,2.2) to[R, l_=$R_x$ (pads and trace under test)] (0,-0.2) node[ground]{};
+\draw[dashed,capgray] (-0.9,1.6) rectangle (0.9,0.4);
+\node[font=\scriptsize,capgray,right] at (1,1) {two probe tips on the board};
+\end{circuitikz}
+\caption{Probe sensing circuit on the control PCB}
+\end{figure}
+
+$R_1$ on the built board is two 4.7\,k$\Omega$ resistors in parallel (2.35\,k$\Omega$). The ``2.2\,k'' pack from the store turned out to contain 2.2\,$\Omega$ resistors. The real value is in \code{R_PULLUP} in \code{config.h}, and the trainer reads it from there, so the simulated and real circuits always match. The ADC's 0.81\,mV step corresponds to about 0.57\,$\Omega$ near a short.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{3.2cm}|P{2.6cm}|P{2.2cm}|L|}
+\hline
+\hdrow \hd{Resistance $R_x$} & \hd{Voltage} & \hd{ADC raw} & \hd{Typical meaning} \\ \hline
+$<$1\,$\Omega$ & $<$1.4\,mV & 0--2 & Same net, good contact (CONNECTED) \\ \hline
+100\,$\Omega$ & 0.135\,V & 167 & Dirty joint or partial short (RESISTIVE) \\ \hline
+1\,k$\Omega$ & 0.985\,V & 1222 & Leaky short (RESISTIVE) \\ \hline
+10\,k$\Omega$ & 2.67\,V & 3315 & High-resistance leakage (RESISTIVE) \\ \hline
+Open & 3.3\,V & 4095 & Different nets (OPEN), or the probe missed the pad \\ \hline
+\end{tabularx}
+\caption{Divider transfer and interpretation ($R_1 = 2.35$\,k$\Omega$)}
+\end{table}
+
+A single average cannot tell a true open from a probe sitting on solder mask, or a clean contact from one that is still scraping through oxide. The sampling window therefore keeps more than the mean. \code{probe_measure()} computes:
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{2.6cm}|L|}
+\hline
+\hdrow \hd{Feature} & \hd{What it captures} \\ \hline
+\code{v_mean} & Average voltage over 64 samples: the divider reading \\ \hline
+\code{v_std} & Noise: a scraping or barely touching contact is noisy \\ \hline
+\code{v_min}, \code{v_max} & Spikes and dropouts within the window \\ \hline
+\code{v_drift} & Mean of the last quarter minus the first quarter: a contact still settling or sliding \\ \hline
+\code{log10_r} & Resistance from the divider, clipped to 0.1\,$\Omega$--10\,M$\Omega$, on a log scale \\ \hline
+\end{tabularx}
+\caption{The six touch features}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[font=\bfseries\color{navy}] at (6,3.3) {One Touch --- Lift Height and Sampling Window};
+\draw[->] (0,0) -- (12.3,0) node[right,font=\scriptsize]{time};
+\draw[->] (0,0) -- (0,2.9) node[above,font=\scriptsize]{lift};
+\draw[very thick,navy] (0,2.5) -- (0.3,2.5) -- (4.3,0.5) -- (8.6,0.5) -- (9.8,1.15) -- (12,1.15);
+\node[font=\scriptsize,left] at (0,2.5) {10 mm};
+\node[font=\scriptsize,left] at (0,0.5) {2 mm};
+\draw[dashed,capgray] (4.3,0) -- (4.3,2.6); \draw[dashed,capgray] (5.55,0) -- (5.55,2.6); \draw[dashed,capgray] (6.15,0) -- (6.15,2.6);
+\node[font=\scriptsize,align=center] at (2.3,2.75) {ramp 10 mm/s\\0.8 s};
+\node[font=\scriptsize,align=center] at (4.92,1.9) {servo\\settle\\250 ms};
+\node[font=\scriptsize,align=center] at (5.85,1.4) {120\\ms};
+\foreach \i in {0,...,15} \draw[red!70!black,thick] (6.2+\i*0.05,0.6) -- (6.2+\i*0.05,0.95);
+\node[font=\scriptsize,red!70!black,align=left,right] at (7.0,1.1) {64 samples, 20 \textmu s apart\\(window $\approx$1.5 ms, drawn wider)};
+\node[font=\scriptsize,align=center] at (10.9,1.6) {untouch: +1.5 mm};
+\end{tikzpicture}
+\caption{Timing of one touch}
+\end{figure}
+
+\subsection{USB Serial Protocol}
+The tester appears as a USB CDC serial port. Each command is one text line, and each reply is exactly one JSON line. Errors are reported as \texttt{\{"ok":false,"error":"..."\}}. Pad coordinates are in millimetres from the centre of the board outline, Y up, as seen from the top (the Gerber frame).
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{4.6cm}|L|}
+\hline
+\hdrow \hd{Command} & \hd{Action} \\ \hline
+\code{PING}, \code{HELP} & Firmware version, command list \\ \hline
+\code{STATUS} & Homed flag, pose, lift, limit switches, logging, model id \\ \hline
+\code{HOME} / \code{HOME HERE} & Home on switches / table and arm were set to $0^\circ$ by hand; probes home by stall \\ \hline
+\code{PARK}, \code{RELEASE} & Back to $0^\circ$ and motors off / all coils off \\ \hline
+\code{JOG m n}, \code{MOVE t s r1 r2}, \code{LIFT mm} & Calibration moves: raw half-steps, a pose, a lift height \\ \hline
+\code{SOLVE ax ay bx by}, \code{GOTO ...} & Pose for two pads; GOTO also moves there \\ \hline
+\code{MEAS} & Touch and classify at the current position \\ \hline
+\code{PAIR id ax ay bx by C|O|?} & One complete pad-pair test \\ \hline
+\code{LOG 0|1} & Print every touch's features (training data) \\ \hline
+\code{GET}, \code{SET name v}, \code{SAVE}, \code{DEFAULTS} & Calibrated settings and flash storage \\ \hline
+\code{MLP i v1..v8}, \code{MLP USE id}, \code{MLP BUILTIN} & Upload a new classifier (148 numbers) and switch to it \\ \hline
+\end{tabularx}
+\caption{Serial command set}
+\end{table}
+
+\textbf{Command (host to tester):}
+\begin{lstlisting}
+PAIR 7 -3.2 4.0 9.9 -1.5 C
+\end{lstlisting}
+\textbf{Response (tester to host):}
+\begin{lstlisting}
+{"ok":true,"id":7,"class":"CONNECTED","conf":0.982,"ohm":1.23,"v":0.0018,
+ "touches":1,"verdict":"PASS","ms":2140}
+\end{lstlisting}
+
+\subsection{Host Tools}
+\code{firmware/tools/host.py} is the command-line side of the system. It uses the same kinematics as the firmware, so it knows in advance which pairs are reachable and how long each move takes.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{3.0cm}|L|}
+\hline
+\hdrow \hd{Sub-command} & \hd{What it does} \\ \hline
+\code{board} & Reads the Gerber outline: board size, which edges go in the clamps, farthest pad, reach check \\ \hline
+\code{pairs} & Netlist (IPC-D-356, or \code{.kicad_pcb} via kicad-cli) $\rightarrow$ continuity and isolation pairs, coordinates from the outline centre \\ \hline
+\code{plan} & Orders the pairs for the least machine time (nearest-next, then 2-opt) and estimates the run time \\ \hline
+\code{run} & Homes if needed, sends \code{PAIR} per row, writes the results CSV; optionally logs and labels every touch \\ \hline
+\code{collect} & Logs labelled training touches at the current spot (for example BAD\_CONTACT or a known resistor) \\ \hline
+\code{cmd} & Sends one command and prints the reply \\ \hline
+\end{tabularx}
+\caption{Host tool commands}
+\end{table}
+
+\subsection{Test Plan Generation}
+\textbf{Continuity.} For each net, the planner builds a minimum spanning tree over the pad pairs that the machine can reach. Every pad is then linked to the rest of its net through a chain of tested pairs, each expected CONNECTED. A broken trace anywhere in the net breaks at least one tested edge.
+
+\textbf{Isolation.} Shorts between nets happen where copper from two nets comes close. For every two nets with pads within \code{--iso} millimetres of each other (default 3\,mm), the planner tests the closest reachable pad pair, expected OPEN. A short between two nets shows up between \emph{any} pad of one and \emph{any} pad of the other, so one pair per neighbouring pair of nets is enough.
+
+\textbf{Reachability.} Pads closer together than 8.6\,mm cannot be paired directly. Anything that cannot be covered is printed as \code{NOT TESTABLE} with the reason, so the coverage report is honest. Vias are skipped unless \code{--vias} is given.
+
+\textbf{Ordering.} Motor time between two poses is the time of the slowest axis, since all axes move together. The planner builds a nearest-next tour in this time metric and then improves it with 2-opt. Unreachable pairs go last.
+
+\subsection{Gerber and Netlist Pipeline}
+In the browser, \code{host/gerber.js} reads a fabrication zip directly. It includes its own zip reader, an RS-274X Gerber reader and an Excellon drill reader. Everything is in millimetres in the Gerber frame, seen from the top. The board outline gives the origin: coordinates are measured from the centre of the outline, which is where the clamps centre the board, so a board can be placed by hand without measuring. On the PC, \code{host.py} reads the IPC-D-356 netlist that KiCad exports (File $\rightarrow$ Fabrication Outputs, or \code{kicad-cli pcb export ipcd356}). It can also convert a \code{.kicad_pcb} file directly.
+
+\subsection{MLP Classifier and Simulation Training}
+\label{sec:mlp}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.42cm]
+\node[font=\bfseries\color{navy}] at (3,7.3) {MLP 6 -- 12 ReLU -- 4 softmax (136 weights + 12 normalisation values)};
+\foreach \i in {1,...,6} \node[circle,draw=navy,fill=dblue,minimum size=4mm,inner sep=0] (I\i) at (0,6.5-\i*1.6-0.5) {};
+\foreach \j in {1,...,12} \node[circle,draw=navy,fill=dyellow,minimum size=3.4mm,inner sep=0] (H\j) at (3,6.5-\j*0.92+0.1) {};
+\foreach \k in {1,...,4} \node[circle,draw=navy,fill=dgreen,minimum size=4mm,inner sep=0] (O\k) at (6,6.5-\k*2.2-0.6) {};
+\begin{scope}[on background layer]
+\foreach \i in {1,...,6} \foreach \j in {1,...,12} \draw[navy!25] (I\i) -- (H\j);
+\foreach \j in {1,...,12} \foreach \k in {1,...,4} \draw[navy!25] (H\j) -- (O\k);
+\end{scope}
+\foreach \n [count=\i] in {v\_mean,v\_std,v\_min,v\_max,v\_drift,log10\_r} \node[left=2mm of I\i,font=\scriptsize] {\n};
+\foreach \n [count=\k] in {CONNECTED,OPEN,RESISTIVE,BAD\_CONTACT} \node[right=2mm of O\k,font=\scriptsize] {\n};
+\end{tikzpicture}
+\caption{The on-device contact classifier}
+\end{figure}
+
+\textbf{Network.} Six standardised features feed a 12-neuron ReLU layer and a 4-class softmax. That is 136 weights plus 12 normalisation values (148 parameters, 592 bytes), and one inference takes a few microseconds on the RP2040. The model is deliberately small. Its job is not to understand the board, only to answer one question about one touch: did both probes make good contact, and what does the circuit between them look like?
+
+\textbf{Simulator.} \code{firmware/sim} builds a MuJoCo model of the machine from \code{hardware/cad/model.py}, with the actual board (size and every pad, exported by the web app) clamped on the turntable. The steppers are exact, plus homing errors and backlash. The lift and the two pogo plungers are simulated in time, with a P75-style pogo pin (6.35\,mm travel, 0.30\,N preload, 0.21\,N/mm), the MG995's slew rate and a 0.5\,ms time step. This is where contact force, ringing and a bowed board come from. A contact model turns force and tip position into resistance. A tip off the pad or on solder mask reads open; a clean pad reads $0.02\,\Omega/\sqrt{F/1\,\mathrm{N}}$, higher near the pad edge. 15\,\% of pads are dirty: an insulating film of 30\,$\Omega$--10\,M$\Omega$, noisy and drifting, that enough force breaks. The ADC adds about 0.6\,mV of noise. Every 40 pairs the board is ``clamped again'', with a new placement, bow and homing error. Nets are randomly made open, shorted or leaky, so every class appears with its true label.
+
+\textbf{Training and test.} The simulator runs the pairs exactly as \code{tester.c} does, including a random mix of PRESS and RETOUCH after the first touch. It trains on 80\,\% of the board's pairs plus a general set of 8,000 simulated touches (\code{sim_touches.csv}). It tests on the remaining 20\,\% of pairs, which the network never saw, and reports the accuracy, the share of confident touches, and how many shorts were wrongly called open. It then writes \code{model_weights.h} (for the next build) and \code{model.json} (sent over USB on Connect). Training takes 4,000 epochs, about 15\,s in total on a laptop.
+
+\textbf{Real touches.} Once the machine runs, \code{host.py run --log --label-from-expect} on a known-good board labels every touch automatically. Bad contacts (tilted board, taped pad) and resistive readings (a 100\,$\Omega$--47\,k$\Omega$ resistor across the probes) are collected with \code{host.py collect}. \code{train_classifier.py} weights each real touch 1 and each simulated touch 0.3, and reports accuracy on held-out \emph{real} touches, which is the number to trust.
+
+\subsection{Execution Model}
+The firmware runs as a single-threaded, run-to-completion command loop rather than on an RTOS. The tester does one thing at a time (move, then touch, then measure), so concurrent tasks would add locking and timing jitter without adding throughput. Shared state is therefore simple:
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{3.4cm}|P{2.6cm}|P{2.6cm}|L|}
+\hline
+\hdrow \hd{State} & \hd{Written by} & \hd{Read by} & \hd{Protection} \\ \hline
+\code{g_set} (settings) & \code{SET}, \code{persist_load} & all modules & Single thread; flash write with interrupts off \\ \hline
+Stepper positions & \code{steppers_move} & \code{motion_current} & Single thread \\ \hline
+Live MLP model & \code{ml_use} & \code{classify} & Staged copy, switched only when complete and valid \\ \hline
+Lift / servo state & \code{lift_set} & \code{motion_goto}, tester & Single thread \\ \hline
+\end{tabularx}
+\caption{Shared state and why it is safe}
+\end{table}
+
+The one exception is \code{SAVE}. Nothing may run from flash while flash is being written, so interrupts are disabled for the tens of milliseconds an erase takes. USB can stall briefly during that time, and \code{host.py} waits it out.
+
+% ================================================================= 10
+\section{Workflow}
+\label{sec:workflow}
+
+The complete workflow, from fabrication files to a test report:
+
+\begin{itemize}
+\item \textbf{Step 1 --- Design input:} The Gerber zip that was sent to the fabricator, plus the IPC-D-356 netlist (or the \code{.kicad_pcb} file).
+\item \textbf{Step 2 --- Board report:} \code{host.py board} (or opening the Gerbers in the web app) gives the board size, which edges go in the clamps and whether every pad is in reach.
+\item \textbf{Step 3 --- Model for this board:} Opening the Gerbers in the web app (served by \code{host/server.py}) sends the board to the simulator. It trains and tests a new MLP in about 15\,s and shows ``Model updated''. Connect stays disabled until the model is ready.
+\item \textbf{Step 4 --- Mount and home:} Clamp the board centred on the turntable, always the same way round. Then \textbf{Home}, either on the switches or with \code{HOME HERE} after setting the table and arm to their marks.
+\item \textbf{Step 5 --- Align:} Pick two pads on the same net (ideally large and far apart) and press \textbf{Auto-align}. The tester touches them while shifting the board offset in 0.2\,mm steps, takes the middle of the offsets that read CONNECTED, and saves it (about 25--40 touches, one minute). The new model is sent over USB on Connect.
+\item \textbf{Step 6 --- Plan:} \code{host.py pairs} builds the continuity and isolation pairs and lists anything \code{NOT TESTABLE}. \code{host.py plan} orders them.
+\item \textbf{Step 7 --- Run:} \code{host.py run} sends one \code{PAIR} per row. The tester moves, touches, classifies, retries if needed, and returns the verdict.
+\item \textbf{Step 8 --- Review:} The results CSV lists every pair with its class, confidence, resistance, touches and PASS / FAIL / RETEST. RETEST rows and FAILs are re-run before a board is rejected.
+\item \textbf{Step 9 --- Park:} \textbf{Park} returns the table and arm to $0^\circ$ and switches the motors off, so the next session needs only \textbf{Home}.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=4mm]
+\node[blk=dgreen] (g) {Gerbers +\\IPC-D-356};
+\node[blk=dblue,right=of g] (p) {pairs\\(MST + isolation)};
+\node[blk=dyellow,right=of p] (o) {plan\\(2-opt)};
+\node[blk=dred,right=of o] (r) {run: PAIR\\per row};
+\node[blk=dpurple,below=8mm of p] (s) {MuJoCo sim\\from CAD};
+\node[blk=dteal,right=of s] (t) {train + test\\MLP (15 s)};
+\node[blk=dorange,right=of t] (f) {tester: move,\\touch, MLP, retry};
+\node[blk=dgray,right=of f] (res) {results.csv\\PASS/FAIL/RETEST};
+\draw[arr] (g) -- (p); \draw[arr] (p) -- (o); \draw[arr] (o) -- (r);
+\draw[arr] (g) |- (s); \draw[arr] (s) -- (t); \draw[arr] (t) -- node[below,font=\scriptsize]{USB} (f);
+\draw[arr] (r) -- (f); \draw[arr] (f) -- (res);
+\end{tikzpicture}
+\caption{Data flow from fabrication files to results}
+\end{figure}
+
+\begin{callout}
+\textbf{Key design principle:} Machine learning is used only where the physics is messy: judging whether a touch was a good contact and what it read. Everything else is deterministic and auditable. Which pairs are tested, where the machine moves, the retry rule and the PASS/FAIL rule are all explicit code. A doubtful contact becomes a RETEST, never a silent PASS or FAIL.
+\end{callout}
+
+% ================================================================= 11
+\section{Pictures of the Prototype}
+
+The photographs below show the prototype as built: the acrylic base and turntable, the lift tower and swing arm, the four stepper driver boards and the fabricated control PCB.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/proto_side.jpg}
+\caption{Side view. The geared acrylic turntable carries a board (left), the 28BYJ-48 table motor drives it through a printed 18T gear (front, blue motor), and the lift tower with the MG995 carries the swing arm and the two rack motors. ULN2003 driver boards sit on standoffs above.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.55\textheight]{figures/proto_top.jpg}\hfill
+\includegraphics[height=0.55\textheight]{figures/proto_wiring.jpg}
+\caption{Top views. Left: the control PCB under test, clamped on the turntable, with the arm, the four ULN2003 driver boards and the swing gear. Right: wiring to the control PCB, with the Glyph RP2040 in its sockets and the probe 1 and probe 2 motor headers.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/proto_pcb_on_table.jpg}
+\caption{The control PCB (rev A) clamped on the turntable as a board under test, with the probe rack and the printed PCB clamps. The board's own silkscreen labels (PROBE 2 MOTOR, 5V IN, D1 SMBJ5.0A) are visible.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\linewidth]{figures/pcb_top.png}\hfill
+\includegraphics[width=0.49\linewidth]{figures/pcb_bottom.png}
+\caption{Control PCB rev A, $84\times66$\,mm, two layers (KiCad 3D render). Left: top with the Glyph 2040 sockets, four stepper driver headers, lift servo header, limit switch headers, probe terminals and the 5\,V input with TVS diode and bulk capacitors. Right: bottom.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/schematic.pdf}
+\caption{Control PCB schematic, generated from \texttt{hardware/control\_pcb/tools/design.py}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/parts_electronics.jpg}\\[4pt]
+\includegraphics[width=0.95\linewidth]{figures/parts_mechanical.jpg}
+\caption{All parts laid out before assembly. Top: electronics (Glyph RP2040, 28BYJ-48 steppers, ULN2003 boards, MG995, switches, passives). Bottom: laser-cut acrylic and 3D-printed parts with fasteners.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/sim_preview.png}
+\caption{The MuJoCo model built from the CAD, with the control PCB's real pad layout on the turntable, used to train the classifier}
+\end{figure}
+
+% ================================================================= 12
+\section{Demo Video}
+
+A demonstration video of the tester shows a complete run: opening the board's Gerbers in the web app, training the model, homing, auto-aligning, and testing pad pairs with live verdicts.
+
+\begin{callout}
+\textbf{Prototype working video:} \fillin{video link (Google Drive / YouTube)}\\[3pt]
+The video shows: (1) power-up and homing, (2) opening the Gerbers and training the model for the board, (3) auto-align on two GND pads, (4) automated pad-pair testing with PASS / FAIL / RETEST results, and (5) the results file.
+\end{callout}
+
+% ================================================================= 13
+\section{GitHub Repository Structure}
+
+The complete project is published as a public repository with the following structure:
+
+\begin{lstlisting}
+Hardware_Hackathon4.0_TwinTips/
++-- README.md                 overview, build, run and test instructions
++-- firmware/                 Glyph RP2040 firmware (C, Pico SDK)
+|   +-- CMakeLists.txt, pico_sdk_import.cmake
+|   +-- src/                  config.h, hw.c/.h, motion.c/.h, tester.c/.h, main.c
+|   |   +-- ml/               ml.c/.h, model_weights.h (generated)
+|   +-- tools/                host.py, train_classifier.py, sim_touches.csv, requirements.txt
+|   +-- sim/                  MuJoCo simulator: sim.py, machine.py, contact.py, fw.py
+|   +-- README.md             build, flash, calibrate, test, retrain
++-- host/                     web app: index.html, app.js, gerber.js, machine.js,
+|                             align.js, board_test.js, train.js, style.css, server.py
++-- hardware/
+|   +-- cad/                  model.py (source), joints.py, probe_math.py, check.py,
+|   |   |                     render.py, build_onshape.py, previews
+|   |   +-- laser_dxf/        12 laser-cut DXFs (3 mm acrylic) + nested sheet
+|   |   +-- stl/  bambu/      print STLs and Bambu Studio 3MF plates
+|   |   +-- step/             STEP models of the printed parts and the control PCB
+|   +-- control_pcb/          KiCad project, schematic.pdf, Gerbers zip, IPC netlist,
+|   |   |                     ERC/DRC reports, renders
+|   |   +-- tools/            design.py (single source), make_sch.py, make_pcb.py, build.sh
+|   +-- bom/                  BOM_parts.xlsx, BOM_screws.xlsx
++-- tests/                    one-motor test firmware, build-and-flash scripts,
+|                             calibrate.py (live keyboard calibration)
++-- docs/                     project website (GitHub Pages), firmware_spec.md,
+|   |                         firmgen/ (FirmGen chat export, task-list screenshots)
+|   +-- report/               this document (LaTeX source and PDF)
+|   +-- presentation/         pitch deck (PPTX and PDF)
++-- photos/  videos/          prototype photos, team photo, demo clips
+\end{lstlisting}
+
+\textbf{Repository URL:} \url{https://github.com/roshan-castelino/Hardware_Hackathon4.0_-Twintips-}
+
+The repository contains all the deliverables: the KiCad schematic and PCB project, the Gerber and drill files, the complete firmware source, the CAD source with the laser-cut DXFs and printable STLs/3MFs, the bill of materials, and this report.
+
+% ================================================================= 14
+\section{Results and Testing}
+
+This section reports what has been verified so far: the build, the kinematics, the PCB checks, the planner and the classifier in simulation. Measurements on the assembled machine are being collected now. Their tables are laid out below, marked \fillin{to fill}.
+
+\subsection{Firmware Build}
+The firmware builds with \textbf{no warnings} against Pico SDK 2.3.1 and Arm GCC 14.2. The build also checks itself at compile time. It refuses to build if \code{model_weights.h} holds no trained model, or if the model's input/output sizes or parameter count do not match the firmware's features and classes. It also checks that the stored settings block fits one flash sector.
+
+\subsection{Kinematics Verification}
+The closed-form solver was checked against the forward kinematics (Appendix~A). For 200{,}000 random pad pairs on a $70\times60$\,mm board, every reachable pair was solved, the tip positions were recomputed from the pose, and the result was compared with the requested pads. The \textbf{worst error was $7\times10^{-14}$\,mm}, which is floating-point round-off. Reachability was 89.9\,\% of all random pairs and 98.0\,\% of neighbour pairs 8.6--30\,mm apart.
+
+\subsection{Control PCB Verification}
+KiCad's electrical rules check reports \textbf{0 errors and 0 warnings}. The design rules check reports only silkscreen text-thickness warnings (86, cosmetic). There are no clearance, track or connectivity violations. Tracks are at least 0.4\,mm wide with gaps of at least 0.25\,mm, within the capability of any PCB shop. The board has been fabricated and assembled (Section 11).
+
+\subsection{Test Planning on the Control PCB}
+As a real test case, the planner was run on our own control PCB ($84.75\times67$\,mm):
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{6.2cm}|L|}
+\hline
+\hdrow \hd{Quantity} & \hd{Result} \\ \hline
+Pads / nets & 79 pads on 29 nets \\ \hline
+Farthest pad from board centre & 42.2\,mm (reach 59.5\,mm): all pads in reach \\ \hline
+Pairs generated & 82 (48 continuity, 34 isolation), all 82 reachable \\ \hline
+Not testable & 2 two-pad nets whose pads are under 8.6\,mm apart; 2 neighbouring-net pairs with no reachable pad pair (reported, not hidden) \\ \hline
+Machine travel & 62\,s greedy $\rightarrow$ \textbf{52\,s after 2-opt} (16\,\% less) \\ \hline
+Estimated total run & About 2.5\,min with the planner's touch-time constant; the firmware's lift timing (Table~\ref{tab:steps}) suggests about 4--4.5\,min. \fillin{measured time} \\ \hline
+\end{tabularx}
+\caption{Planner results on the control PCB}
+\end{table}
+
+\subsection{Classifier Accuracy (Simulation)}
+The model was trained for the control PCB in the simulator: 1,401 touches from this board plus 8,039 general touches. It was then tested on 180 pad pairs (359 touches) that it never saw:
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{4.0cm}|L|L|L|L|}
+\hline
+\hdrow \hd{True $\backslash$ Predicted} & \hd{CONNECTED} & \hd{OPEN} & \hd{RESISTIVE} & \hd{BAD\_CONTACT} \\ \hline
+CONNECTED   & \textbf{134} & 0 & 0 & 0 \\ \hline
+OPEN        & 0 & \textbf{153} & 0 & 0 \\ \hline
+RESISTIVE   & 0 & 0 & \textbf{41} & 0 \\ \hline
+BAD\_CONTACT & 0 & 6 & 0 & \textbf{25} \\ \hline
+\end{tabularx}
+\caption{Confusion matrix on held-out simulated touches of the control PCB}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{6.2cm}|L|}
+\hline
+\hdrow \hd{Metric} & \hd{Result} \\ \hline
+Accuracy on unseen pairs & \textbf{98.3\,\%} (353 of 359 touches) \\ \hline
+Shorts called open (the dangerous error) & \textbf{0} \\ \hline
+Touches confident enough to accept at once & 48.5\,\%, and \textbf{100\,\%} of these were correct \\ \hline
+Only errors & 6 bad contacts read as OPEN \\ \hline
+Training time (simulate + train + test + export) & About 15\,s on a laptop \\ \hline
+\end{tabularx}
+\caption{Classifier summary (model id 51053)}
+\end{table}
+
+The error profile matters more than the accuracy figure. No connection or partial short was ever called OPEN, so the classifier never hid a short. The only mistakes were bad contacts read as OPEN. On a continuity pair these give a FAIL that a re-run clears. Every touch the model was confident about was right, so the retry rule in Section~\ref{sec:decide} accepts confident answers and spends extra touches only where they are needed. These numbers come from simulation. The real-touch retraining described in Section~\ref{sec:mlp} produces the figure to trust once enough labelled real touches exist.
+
+\subsection{Hardware Bring-Up}
+Each actuator is checked alone with a dedicated test firmware (\code{tests/}): table $\pm90^\circ$, swing $\pm10^\circ$, each rack $\pm15$\,mm, and the lift's full range. A pin-finder build identifies every GPIO on the bench. A keyboard calibration tool (\code{tests/calibrate.py}) then sets directions, home positions, lift end points and the touch height, and stores them on the board and on the laptop.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{3.0cm}|L|P{3.2cm}|}
+\hline
+\hdrow \hd{Test} & \hd{Pass criterion} & \hd{Result} \\ \hline
+1 Turntable & Quarter turn each way, returns to the tape mark every cycle & \fillin{to fill} \\ \hline
+2 Swing & $\pm10^\circ$ without catching, returns straight & \fillin{to fill} \\ \hline
+3 Probe 1 rack & $\pm15$\,mm without jamming, returns to the same spot & \fillin{to fill} \\ \hline
+4 Probe 2 rack & Same as probe 1 & \fillin{to fill} \\ \hline
+5 Lift & Smooth over 0--10\,mm, no buzzing at the ends & \fillin{to fill} \\ \hline
+\end{tabularx}
+\caption{Motor bring-up tests}
+\end{table}
+
+\subsection{Positioning and Electrical Results on the Machine}
+\fillin{To fill from the first runs on the assembled machine.} Suggested measurements: (1) positioning error, by sending \code{GOTO} to two small pads and measuring how far each tip lands from the pad centre, before and after auto-align; (2) a full run on a known-good board; (3) a run with injected faults (a cut trace for an open, a wire bridge for a short, a resistor across two nets for a resistive fault).
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{3.2cm}|P{2.2cm}|P{2.2cm}|P{1.4cm}|L|P{1.6cm}|}
+\hline
+\hdrow \hd{Test} & \hd{Pad A} & \hd{Pad B} & \hd{Expect} & \hd{Measured (class, ohm, touches)} & \hd{Verdict} \\ \hline
+GND continuity & \fillin{x, y} & \fillin{x, y} & C & \fillin{} & \fillin{} \\ \hline
++5V continuity & \fillin{x, y} & \fillin{x, y} & C & \fillin{} & \fillin{} \\ \hline
+Neighbour isolation & \fillin{x, y} & \fillin{x, y} & O & \fillin{} & \fillin{} \\ \hline
+Injected short & \fillin{x, y} & \fillin{x, y} & O & \fillin{} & \fillin{} \\ \hline
+Injected open & \fillin{x, y} & \fillin{x, y} & C & \fillin{} & \fillin{} \\ \hline
+\end{tabularx}
+\caption{Sample pad-pair results on the machine}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{6.2cm}|L|}
+\hline
+\hdrow \hd{Measurement} & \hd{Result} \\ \hline
+Tip landing error before / after auto-align & \fillin{mm} \\ \hline
+Board offset found by auto-align (dx, dy) & \fillin{mm} \\ \hline
+Full control-PCB run: pairs, PASS / FAIL / RETEST, total time & \fillin{} \\ \hline
+Average touches per pair & \fillin{} \\ \hline
+Supply current: idle / all motors moving & \fillin{A} \\ \hline
+\end{tabularx}
+\caption{Machine-level results}
+\end{table}
+
+\subsection{Configuration Reference}
+The machine constants are in \code{config.h}. The calibrated settings are changed over USB and stored in flash:
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{|P{4.6cm}|P{2.4cm}|L|}
+\hline
+\hdrow \hd{Parameter} & \hd{Value} & \hd{Notes} \\ \hline
+\code{STEP_US_FAST} / \code{STEP_US_SLOW} & 1200 / 3000\,\textmu s & Half-step period at speed / at start and stop \\ \hline
+\code{RAMP_STEPS} & 200 & Linear acceleration length \\ \hline
+\code{MEAS_SAMPLES}, \code{MEAS_SAMPLE_US} & 64, 20\,\textmu s & Samples per touch \\ \hline
+\code{TOUCH_SETTLE_MS}, \code{SERVO_SETTLE_MS} & 120, 250\,ms & Contact and servo settling \\ \hline
+\code{LIFT_SPEED_MM_S} & 10\,mm/s & Lift ramp speed \\ \hline
+\code{MAX_ATTEMPTS} & 4 & Most touches per pair \\ \hline
+\code{R_PULLUP} & 2350\,$\Omega$ & Probe pull-up (two 4.7\,k in parallel) \\ \hline
+\code{steps_per_rev} & 4075.77 & Calibrated half-steps per motor output turn \\ \hline
+\code{swing_home_deg} & $-25^\circ$ & Arm angle at its switch \\ \hline
+\code{home_r1_mm} / \code{home_r2_mm} & 68.1 / 59.7\,mm & Probe positions when stalled home \\ \hline
+\code{lift_touch_mm}, \code{lift_press_mm}, \code{lift_clear_mm} & 3, 1, 10\,mm & Touch height, spring press, travel height \\ \hline
+\code{servo_us_at_0}, \code{servo_us_per_deg} & 1000\,\textmu s, 11.1 & Lift servo calibration \\ \hline
+\code{board_dx_mm}, \code{board_dy_mm} & 0 (calibrated) & Board offset: the setting that matters most \\ \hline
+\end{tabularx}
+\caption{Firmware configuration parameters}
+\end{table}
+
+% ================================================================= 15
+\section{Known Limitations}
+
+\begin{itemize}
+\item \textbf{A missed pad looks like an open circuit:} On a continuity pair this gives a FAIL, so FAILs are re-run before they are believed. On an isolation pair it could hide a short. The remedies are accurate board alignment (auto-align) and the classifier's BAD\_CONTACT class, but a clean miss onto bare laminate can still read as a genuine open.
+\item \textbf{Open-loop motion:} The 28BYJ-48 steppers have no encoders, and their gearboxes have backlash. Accuracy depends on calibration and on no steps being skipped.
+\item \textbf{Probe homing relies on a stall:} If a rack binds before reaching its stop, its home is off by that amount.
+\item \textbf{Limit switches not fitted in the current build:} Homing uses \code{HOME HERE}, after setting the table and arm to their marks by hand. \code{PARK} before power-off keeps this repeatable.
+\item \textbf{Minimum pad spacing of 8.6\,mm:} Two pads closer than this cannot be probed as a pair. Their net is covered through other pads where possible, and otherwise reported as \code{NOT TESTABLE}.
+\item \textbf{Board size:} Edges 39--77\,mm apart, up to 92\,mm long with loose end supports. Only the top side is tested.
+\item \textbf{Two-wire DC measurement only:} About 0.6\,$\Omega$ resolution near zero, with no four-wire Kelvin measurement and no capacitance test. A very low-resistance partial short could read as CONNECTED.
+\item \textbf{Classifier trained in simulation so far:} The built-in weights come from the simulator. They must be retrained with real touches once enough have been logged.
+\item \textbf{Throughput:} The lift moves at 10\,mm/s with a 250\,ms servo settle, so a pair takes about 2.5\,s plus travel. That is slow next to industrial testers, but fine for prototype boards.
+\item \textbf{Shared pin:} The lift servo shares GPIO 0 with the Glyph's on-board LED, which glows with the servo pulses.
+\item \textbf{SAVE pauses USB:} Writing flash disables interrupts for tens of milliseconds.
+\end{itemize}
+
+% ================================================================= 16
+\section{Future Work}
+
+\begin{itemize}
+\item Retrain the classifier on real touches from known-good and fault-injected boards, and report accuracy on held-out real touches.
+\item Fit the limit switches (already in the CAD and on the PCB) for fully automatic homing.
+\item Add a camera for fiducial-based board alignment, complementing auto-align.
+\item Overlap the lift motion with the stepper moves, and tune the lift speed, to roughly halve the time per pair.
+\item Add a constant-current four-wire measurement for milliohm resolution, and a charge-time capacitance measurement for nets that cannot be paired.
+\item Add closed-loop position sensing (for example a magnetic encoder on the turntable) to detect skipped steps.
+\item Support bottom-side testing by flipping the board with a registered fixture.
+\item Read ODB++ and KiCad PCB files directly in the browser, so that no export step is needed.
+\item Package the web app and server as one installer for non-technical users.
+\end{itemize}
+
+% ================================================================= 17
+\section{Conclusion}
+
+\ProjName{} shows that a netlist-driven flying probe tester for bare PCBs can be built from a parts-store budget: laser-cut acrylic, a handful of small 3D prints, four hobby steppers and a servo. The project combines a polar mechanism with an exact closed-form pad-pair solution, a custom control PCB, deterministic RP2040 firmware with coordinated multi-axis motion, PC and browser tools that plan complete continuity and isolation coverage from the files already sent to the fabricator, and a small neural network that judges each touch.
+
+The key technical results are an exact kinematic solution (worst round-trip error $7\times10^{-14}$\,mm), a planner that covers a real 79-pad board with 82 reachable pairs and cuts motor time by 16\,\% with 2-opt, a control PCB that passes ERC with no errors, and a contact classifier that is 98.3\,\% accurate on unseen simulated touches with no short ever called open. The same CAD source drives the fabrication files, the physics simulation and the firmware's constants, so the design, the simulator and the machine stay in step.
+
+The central idea is to be honest about cheap hardware. Low-cost mechanics will sometimes miss or barely touch a pad. Instead of hiding that behind a voltage threshold, the tester measures the quality of every touch, retries when unsure, and reports RETEST rather than guessing. Machine learning is used only for that narrow, physical question. Test selection, motion and the verdict rule stay explicit and auditable.
+
+The project also spans several engineering disciplines: mechanism and gear design, PCB design, embedded C, kinematics, motion planning, physics simulation and machine learning, and web tooling. That makes it a good platform for teaching and for further student work.
+
+\begin{callout}
+\textbf{Project summary:} \ProjName{} is a two-probe bare-PCB flying probe tester costing under Rs 8,000. It reads Gerbers and the IPC-D-356 netlist, plans full continuity and isolation coverage, reaches every pad pair with an exact closed-form pose, and uses an on-device neural network with a fixed retry rule to tell a bad board from a bad touch. All mechanical, electrical, firmware and software sources will be released for others to rebuild and improve.
+\end{callout}
+
+% ================================================================= APPENDIX A
+\section*{Appendix A: Forward Kinematics and Verification}
+\addcontentsline{toc}{section}{Appendix A: Forward Kinematics and Verification}
+
+The forward kinematics give the probe tip positions in the board frame for a pose $(\theta, \varphi, r_1, r_2)$. They are used to check the closed-form solution. The arm direction is $\hat d = (-\cos\varphi, -\sin\varphi)$, pointing from the pivot towards the table centre when $\varphi = 0$. A tip at distance $r$ is at $W(r) = (S, 0) + r\,\hat d$ in the machine frame. Undoing the table rotation gives its position on the board:
+\[
+T(r) = R(-\theta)\,\big[(S,0) + r\,\hat d\,\big], \qquad R(\alpha) = \begin{pmatrix}\cos\alpha & -\sin\alpha\\ \sin\alpha & \cos\alpha\end{pmatrix}.
+\]
+
+\begin{lstlisting}
+# Forward kinematics: pose -> tip positions on the board (mm, degrees)
+def fk(table, swing, r_a, r_b):
+    th, ph = radians(table), radians(swing)
+    d = (-cos(ph), -sin(ph))                      # arm direction from the pivot
+    tips = []
+    for r in (r_a, r_b):
+        wx, wy = S + r * d[0], r * d[1]           # tip in the machine frame
+        c, s = cos(-th), sin(-th)                 # undo the table turn
+        tips.append((wx * c - wy * s, wx * s + wy * c))
+    return tips
+
+# Check: 200,000 random pad pairs on a 70 x 60 mm board
+#   reachable 89.9 %, worst |fk(solve(A, B)) - (A, B)| = 7.4e-14 mm
+\end{lstlisting}
+
+$FK(IK(A, B)) = (A, B)$ to floating-point precision for every reachable pair. This confirms both the derivation and the sign conventions (table angle anticlockwise seen from above, swing positive anticlockwise) shared by \code{motion.c}, \code{host.py} and \code{probe_math.py}.
+
+% ================================================================= APPENDIX B
+\section*{Appendix B: Web Application}
+\addcontentsline{toc}{section}{Appendix B: Web Application}
+
+The web application (\code{host/}) is plain HTML, CSS and JavaScript with no framework and no installation. It runs in Edge or Chrome, which provide the Web Serial API.
+
+\begin{itemize}
+\item \textbf{Board viewer:} Drop the Gerber zip on the page. \code{gerber.js} unzips it in the browser, draws the copper, pads, silkscreen and outline, and lists every test pad. Hovering over a pad shows its coordinates in millimetres from the outline centre. Top and bottom views are available, and the pad list exports as CSV.
+\item \textbf{Machine control:} \textbf{Connect} opens the tester's serial port. \textbf{Home}, \textbf{Park}, \textbf{Move probes} (\code{GOTO}) and \textbf{Measure} (\code{PAIR ... ?}) act on the two pads picked on the board. A command box sends any command, for example \code{SET board_dx_mm 0.4} and \code{SAVE} during calibration.
+\item \textbf{Auto-align:} After picking two pads of the same net, the page touches them while shifting the board offset in 0.2\,mm steps, then centres and saves the offset (\code{align.js}).
+\item \textbf{Per-board model:} When served by \code{python host/server.py} (http://localhost:8000), opening a board also sends its size and pads to the simulator. The page shows the progress through the CAD, simulate, train and test steps, keeps Connect disabled until ``Model updated'', and uploads the new model to the tester on Connect (\code{train.js}).
+\end{itemize}
+
+\begin{callout}
+\textbf{Open the app:} run \texttt{.venv\textbackslash Scripts\textbackslash python host\textbackslash server.py} and open http://localhost:8000 in Edge or Chrome, or open \code{host/index.html} directly for viewing and machine control without per-board training.
+\end{callout}
+
+\end{document}
