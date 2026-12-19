@@ -9,24 +9,60 @@
   document.getElementById('brand').textContent = S.title || '';
   document.getElementById('links').innerHTML = S.sections.map(s => `<a href="#${s.id}">${esc(s.nav || s.title)}</a>`).join('');
 
-  S.sections.forEach((s, i) => {
+  const local = location.protocol === 'file:';     // opened from disk: no fetch, no YouTube embed
+  if (S.title) page.insertAdjacentHTML('beforeend', `<header class="head"><h1>${esc(S.title)}</h1>` +
+    (S.subtitle ? `<p class="dek">${esc(S.subtitle)}</p>` : '') + (S.byline ? `<p class="byline">${esc(S.byline)}</p>` : '') + '</header>');
+
+  S.sections.forEach(s => {
     const el = document.createElement('section');
     el.id = s.id;
     const paras = (s.text || '').trim().split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
-    el.innerHTML = `<p class="eyebrow">${String(i + 1).padStart(2, '0')}</p><h2>${esc(s.title)}</h2>` +
-      (s.image ? '' : `<div class="text">${paras}</div>`);
+    el.innerHTML = `<h2>${esc(s.title)}</h2>` + (s.image ? '' : `<div class="text">${paras}</div>`);
     page.append(el);
     if (s.image) figure(el, s);
+    if (s.sheet) el.insertAdjacentHTML('beforeend', `<figure class="sheet"><a href="${esc(s.sheet)}" target="_blank" rel="noopener">` +
+      `<img src="${esc(s.sheet)}" alt="${esc(s.alt || s.title)}" loading="lazy"></a>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`);
+    if (s.models) {
+      el.insertAdjacentHTML('beforeend', `<div class="models">${s.models.map(m => `
+        <figure class="model"><model-viewer data-src="${esc(m.src)}" alt="${esc(m.name)}" camera-orbit="${esc(m.orbit || 'auto auto auto')}"
+          camera-controls auto-rotate rotation-per-second="15deg" interaction-prompt="none" shadow-intensity="0.5"></model-viewer>
+          <figcaption>${esc(m.name)}${m.detail ? `. ${esc(m.detail)}` : ''}</figcaption></figure>`).join('')}</div>`);
+      el.querySelectorAll('model-viewer').forEach(loadModel);
+    }
+    if (s.video) el.insertAdjacentHTML('beforeend', local
+      ? `<a class="video" href="https://youtu.be/${esc(s.video)}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${esc(s.video)}/maxresdefault.jpg" alt="${esc(s.title)}"></a>`
+      : `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(s.video)}" title="${esc(s.title)}"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`);
+    if (s.links) el.insertAdjacentHTML('beforeend', `<p class="files">${esc(s.linksLabel || 'Files')}: ${s.links.map(([t, h]) =>
+      `<a href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>`);
   });
+
+  // 3D models: straight from the .glb on a web server; from disk, the browser blocks that, so the same model
+  // comes from a <script> copy next to it (x.glb.js), written by hardware/cad/export_glb.py.
+  function loadModel(mv) {
+    const src = mv.dataset.src;
+    if (!local) { mv.src = src; return; }
+    const tag = document.createElement('script');
+    tag.src = src + '.js';
+    tag.onerror = () => mv.insertAdjacentHTML('afterend', '<p class="note">Model file missing.</p>');
+    document.body.append(tag);
+  }
+  window.GLB = (src, b64) => {
+    const bin = atob(b64), u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([u8], { type: 'model/gltf-binary' }));
+    document.querySelectorAll(`model-viewer[data-src="${src}"]`).forEach(mv => { mv.src = url; });
+  };
 
   function figure(el, s) {
     const items = s.items || [];
     const wrap = document.createElement('div');
     wrap.className = 'figure' + (debug ? ' debug' : '');
     wrap.innerHTML = `
-      <div class="view"><div class="zoom"><img src="${esc(s.image)}" alt="${esc(s.alt || s.title)}"></div></div>
+      <div class="view"><div class="zoom"><img src="${esc(s.image)}" alt="${esc(s.alt || s.title)}"></div>
+        <figure class="shape" hidden><img alt=""><figcaption>Laser-cut outline</figcaption></figure></div>
       <div class="parts">
-        <p class="parts-head">Point at a part to find it. Stay on it to zoom in.</p>
+        <p class="parts-head">Hover a part to find it in the photo; hold to zoom in.</p>
         <ol>${items.map((it, k) => `<li><button class="part" data-k="${k}"><span class="n">${String(k + 1).padStart(2, '0')}</span>` +
           `<span class="name">${esc(it.name)}</span>${it.detail ? `<span class="detail">${esc(it.detail)}</span>` : ''}</button></li>`).join('')}</ol>
       </div>`;
@@ -47,6 +83,16 @@
     };
     if (img.complete && img.naturalWidth) place(); else img.addEventListener('load', place);
 
+    // the list is as tall as the photo and scrolls on its own; items fade out at its top and bottom edge
+    const list = wrap.querySelector('.parts'), ol = list.querySelector('ol');
+    const fit = () => { list.style.height = innerWidth > 900 ? `${view.offsetHeight}px` : ''; edges(); };
+    const edges = () => {
+      list.classList.toggle('more-up', ol.scrollTop > 2);
+      list.classList.toggle('more-down', ol.scrollTop + ol.clientHeight < ol.scrollHeight - 2);
+    };
+    ol.addEventListener('scroll', edges, { passive: true });
+    new ResizeObserver(fit).observe(view);
+
     function zoomTo(k) {
       if (k < 0 || !items[k].box) { zoom.style.transform = ''; zoom.style.setProperty('--z', 1); return; }
       const W = img.naturalWidth, cw = view.clientWidth, ch = view.clientHeight, f = cw / W, [x, y, w, h] = items[k].box.map(v => v * f);
@@ -64,12 +110,25 @@
       parts.forEach(p => p.classList.remove('holding', 'zoomed'));
       boxes.forEach((b, j) => b.classList.toggle('on', j === k));
       active = k;
+      shapeFor(k);
       if (k < 0) return zoomTo(-1);
       if (hold) {
         void parts[k].offsetWidth;               // restart the hold bar
         parts[k].classList.add('holding');
         timer = setTimeout(() => { parts[k].classList.replace('holding', 'zoomed'); zoomTo(k); }, HOLD);
       }
+    }
+
+    // clear acrylic hardly shows in a photo: parts with a shape get their real outline drawn in a corner,
+    // on the side away from the part
+    const shape = view.querySelector('.shape'), shapeImg = shape.querySelector('img');
+    function shapeFor(k) {
+      const it = items[k];
+      shape.hidden = !(it && it.shape);
+      if (shape.hidden) return;
+      shapeImg.src = it.shape;
+      const [x, , w] = it.box || [0, 0, 0];
+      shape.classList.toggle('right', x + w / 2 < img.naturalWidth / 2);
     }
 
     parts.forEach((p, k) => {
