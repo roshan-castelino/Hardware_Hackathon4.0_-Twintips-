@@ -12,7 +12,7 @@ board's Gerber files into test targets.
 
 | | |
 |---|---|
-| **Demo video (1–2 min)** | [`videos/TwinTips_demo.mp4`](videos/TwinTips_demo.mp4) (1 min 39 s) |
+| **Demo video (1–2 min)** | [`videos/TwinTips_demo.mp4`](videos/TwinTips_demo.mp4) (1 min 2 s) |
 | **PCB** | KiCad source + Gerbers: [`hardware/control_pcb/`](hardware/control_pcb/) |
 | **CAD (STEP)** | [`hardware/cad/step/`](hardware/cad/step/) · Onshape: [Onshape document](https://cad.onshape.com/documents/8d044b2278354db3db060a51/w/5ee12ab7153106cd81131b3d/e/d1b36864c8f16dac78d5330d) |
 | **Firmware** | [`firmware/`](firmware/) (C, Pico SDK 2.3.1) · spec: [`docs/firmware_spec.md`](docs/firmware_spec.md) |
@@ -374,8 +374,8 @@ measurement method, MLP layout and the exact USB command protocol that the web a
 
 ## Demo video
 
-**[TwinTips_demo.mp4](videos/TwinTips_demo.mp4)** (1 min 39 s, 720p): the problem, the team, the machine, CAD and PCB, then the
-machine moving, calibration, pad positioning from the web app, auto-align, and the whole-board test.
+**[TwinTips_demo.mp4](videos/TwinTips_demo.mp4)** (1 min 2 s): first motion test, calibration, picking two pads in the web app
+and the probes moving to them, and auto-align.
 
 Short clips of the machine (in [`videos/`](videos/)):
 
