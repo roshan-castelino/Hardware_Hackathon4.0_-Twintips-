@@ -12,6 +12,7 @@ board's Gerber files into test targets.
 
 | | |
 |---|---|
+| **Project page** | **[twin-tips.github.io](https://twin-tips.github.io)**: parts, schematic, 3D models of the board and the machine, demo |
 | **Demo video (1–2 min)** | **[youtu.be/uctgtsE0-f4](https://youtu.be/uctgtsE0-f4)** · file: [`videos/TwinTips_demo.mp4`](videos/TwinTips_demo.mp4) (1 min 2 s) |
 | **PCB** | KiCad source + Gerbers: [`hardware/control_pcb/`](hardware/control_pcb/) |
 | **CAD (STEP)** | [`hardware/cad/step/`](hardware/cad/step/) · Onshape: [Onshape document](https://cad.onshape.com/documents/8d044b2278354db3db060a51/w/5ee12ab7153106cd81131b3d/e/d1b36864c8f16dac78d5330d) |
