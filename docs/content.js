@@ -11,6 +11,8 @@
 //  sheet     a drawing shown full width (click it to open full size), with an optional caption
 //  models    3D viewers side by side: src (a .glb in docs/assets/), orbit (starting view), name, detail
 //  video     a YouTube video id (the part after youtu.be/)
+//  photo     a picture shown at reading width (used for the team photo)
+//  people    team members: [name, GitHub address]
 //  links     a line of links under a section: [label, address]; linksLabel names the line (default 'Files')
 //
 // A new section is one more { ... } in the list. Sections without an image are plain text.
@@ -18,7 +20,7 @@
 window.SITE = {
   title: 'TwinTips',
   subtitle: 'A flying-probe tester for bare PCBs, built from hobby steppers, laser-cut acrylic and an RP2040.',
-  byline: 'Team Zenith RTOS · Hardware Hackathon 4.0 · December 2026',
+  byline: 'Team Zenith RTOS: Lucky Belel, Roshan Castelino, Sunit Dighe, Soham Aney · Hardware Hackathon 4.0 · December 2026',
 
   sections: [
     {
@@ -146,6 +148,19 @@ Everything in it is cheap hobby hardware, so a lab could build a few instead of 
       title: 'Demo',
       text: `About a minute: the first motion test, calibration, then picking two pads in the web app and measuring them.`,
       video: 'uctgtsE0-f4',
+    },
+    {
+      id: 'team',
+      nav: 'Team',
+      title: 'Team Zenith RTOS',
+      photo: 'assets/team.jpg',
+      alt: 'The four of us',
+      people: [
+        ['Lucky Belel', 'https://github.com/belellucky-15'],
+        ['Roshan Castelino', 'https://github.com/roshan-castelino'],
+        ['Sunit Dighe', 'https://github.com/ssdunit'],
+        ['Soham Aney', 'https://github.com/sohshri796-cell'],
+      ],
     },
   ],
 };

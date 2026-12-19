@@ -1,7 +1,7 @@
 # TwinTips: a low-cost two-probe tester for bare PCBs
 
 **Hardware Hackathon 4.0** · Problem statement 10 (PS10) · Team **Zenith RTOS**:
-Roshan Castelino, Lucky Belel, Sunit Dighe, Soham Aney
+[Lucky Belel](https://github.com/belellucky-15), [Roshan Castelino](https://github.com/roshan-castelino), [Sunit Dighe](https://github.com/ssdunit), [Soham Aney](https://github.com/sohshri796-cell)
 
 TwinTips is a desktop flying-probe tester for bare PCBs. A turntable turns the board, an arm swings over it, and
 two rack-driven, spring-loaded probe tips on the arm touch a pair of pads to check continuity and isolation.
@@ -370,7 +370,7 @@ measurement method, MLP layout and the exact USB command protocol that the web a
 |---|---|
 | ![Side view of the machine](photos/1_side_view.jpg) | ![Top view](photos/2_top_view.jpg) |
 | ![Wiring to the control PCB](photos/3_wiring.jpg) | ![Board under test on the turntable](photos/4_board_on_turntable.jpg) |
-| ![Probes on the pads](photos/5_probes_on_pads.jpg) | ![Team Zenith RTOS: Roshan Castelino, Lucky Belel, Sunit Dighe, Soham Aney](photos/team.jpg) |
+| ![Probes on the pads](photos/5_probes_on_pads.jpg) | ![Team Zenith RTOS: Lucky Belel, Roshan Castelino, Sunit Dighe, Soham Aney](photos/team.jpg) |
 
 ## Demo video
 

@@ -33,6 +33,9 @@
       ? `<a class="video" href="https://youtu.be/${esc(s.video)}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${esc(s.video)}/maxresdefault.jpg" alt="${esc(s.title)}"></a>`
       : `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(s.video)}" title="${esc(s.title)}"
           allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`);
+    if (s.photo) el.insertAdjacentHTML('beforeend', `<img class="photo" src="${esc(s.photo)}" alt="${esc(s.alt || s.title)}" loading="lazy">`);
+    if (s.people) el.insertAdjacentHTML('beforeend', `<ul class="people">${s.people.map(([n, h]) =>
+      `<li><a href="${esc(h)}" target="_blank" rel="noopener"><span>${esc(n)}</span><span class="gh">${esc(h.replace(/^https?:\/\/(www\.)?/, ''))}</span></a></li>`).join('')}</ul>`);
     if (s.links) el.insertAdjacentHTML('beforeend', `<p class="files">${esc(s.linksLabel || 'Files')}: ${s.links.map(([t, h]) =>
       `<a href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>`);
   });
